@@ -320,86 +320,162 @@
     line-height:1.15;margin:0 0 22px;color:var(--surface-accent);font-weight:700;
   }
 
-  /* ---------- Audiobook Player ---------- */
+  /* ---------- Audiobook Player (Spotify Now Playing style, da Hans Hayen) ---------- */
   .audio-player{
-    background:linear-gradient(135deg, #4A0E0E 0%, #2C0B0B 100%);
-    color:#FAF5E8;
-    border:1px solid rgba(201,162,75,.45);
-    border-radius:12px;padding:16px 18px;margin-bottom:28px;
-    box-shadow:0 10px 24px rgba(42,26,18,.14);
+    border-radius:14px;
+    padding:1.5rem 1.25rem 1.4rem;
+    margin-bottom:28px;
+    border:1px solid var(--surface-border);
+    background:var(--paper);
+    color:var(--bordeaux-ink);
+    box-shadow:0 4px 16px rgba(42,26,18,.07);
+    transition:background .2s ease,border-color .2s ease,color .2s ease;
   }
-  .audio-player__top{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:10px;flex-wrap:wrap;margin-bottom:12px;
+  @media (min-width:640px){
+    .audio-player{padding:1.75rem 1.75rem 1.55rem;}
+  }
+  .reading-surface[data-reading-theme="seppia"] .audio-player{
+    background:#F3E8CE;
+    border-color:rgba(116,84,38,.32);
+    color:var(--sepia-ink);
+  }
+  .reading-surface[data-reading-theme="notte"] .audio-player{
+    background:rgba(20,26,36,.86);
+    border-color:rgba(201,162,75,.38);
+    color:var(--night-ink);
+    box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(223,190,114,.14);
+  }
+
+  .audio-player__artwork-wrap{
+    display:flex;justify-content:center;margin-bottom:1.15rem;
+  }
+  .audio-player__artwork{
+    width:100%;max-width:260px;aspect-ratio:1/1;
+    border-radius:14px;object-fit:cover;object-position:center top;
+    border:1px solid rgba(201,162,75,.55);
+    box-shadow:0 16px 36px rgba(42,26,18,.22), 0 4px 12px rgba(42,26,18,.12);
+    display:block;
+  }
+  @media (min-width:640px){
+    .audio-player__artwork{max-width:290px;}
+  }
+  .reading-surface[data-reading-theme="notte"] .audio-player__artwork{
+    border-color:rgba(223,190,114,.45);
+    box-shadow:0 18px 42px rgba(0,0,0,.55), 0 0 24px rgba(201,162,75,.14);
+  }
+
+  .audio-player__header{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:.6rem;margin-bottom:1.05rem;
   }
   .audio-player__label{
-    font-family:var(--f-ui);font-size:.82rem;font-weight:700;
-    color:var(--gold-light);letter-spacing:.03em;
+    font-family:var(--f-head);font-size:1.2rem;font-weight:700;
+    line-height:1.25;letter-spacing:.01em;color:var(--surface-accent);
   }
+  .audio-player__tools{
+    display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;
+  }
+  .audio-player__speed-select{
+    height:32px;padding:0 .6rem;border-radius:8px;
+    border:1px solid var(--surface-border);
+    background:var(--surface-card);color:inherit;
+    font-family:var(--f-ui);font-size:.8rem;font-weight:700;
+    font-variant-numeric:tabular-nums;cursor:pointer;
+    transition:border-color .15s ease,background-color .15s ease;
+  }
+  .audio-player__speed-select:hover,.audio-player__speed-select:focus-visible{
+    border-color:var(--gold);
+  }
+  .reading-surface[data-reading-theme="seppia"] .audio-player__speed-select{
+    background:#F6ECD3;color:var(--sepia-ink);border-color:rgba(116,84,38,.36);
+  }
+  .reading-surface[data-reading-theme="notte"] .audio-player__speed-select{
+    background:#1C2432;border-color:rgba(201,162,75,.38);color:var(--night-ink);color-scheme:dark;
+  }
+
   .audio-player__dl{
+    height:32px;padding:0 .7rem;border-radius:8px;
+    display:inline-flex;align-items:center;gap:.35rem;
     font-family:var(--f-ui);font-size:.78rem;font-weight:700;
-    color:#FAF5E8;opacity:.82;text-decoration:none;
-    border:1px solid rgba(201,162,75,.38);padding:4px 10px;border-radius:6px;
+    color:inherit;opacity:.82;text-decoration:none;
+    border:1px solid var(--surface-border);background:var(--surface-card);
     transition:all .15s ease;
   }
-  .audio-player__dl:hover{opacity:1;border-color:var(--gold);color:var(--gold);}
+  .audio-player__dl:hover{opacity:1;border-color:var(--gold);color:var(--surface-accent);}
 
   .audio-parts{
-    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:1rem;
   }
   .audio-part-btn{
     font-family:var(--f-ui);font-size:.8rem;font-weight:700;
-    padding:6px 12px;border-radius:7px;cursor:pointer;
-    background:rgba(255,255,255,.08);color:#FAF5E8;
-    border:1px solid rgba(201,162,75,.32);transition:all .15s ease;
+    padding:6px 12px;border-radius:8px;cursor:pointer;
+    background:var(--surface-btn-bg);color:inherit;
+    border:1px solid var(--surface-border);transition:all .15s ease;
   }
+  .audio-part-btn:hover{border-color:var(--gold);}
   .audio-part-btn.is-active{
-    background:var(--gold);color:var(--bordeaux-ink);border-color:var(--gold);
+    background:var(--surface-btn-active);
+    color:var(--surface-btn-active-ink);
+    border-color:var(--surface-btn-active);
   }
 
-  .audio-player__controls{
-    display:flex;align-items:center;gap:12px;
+  .audio-player__timeline{
+    display:flex;flex-direction:column;gap:.35rem;
+    width:100%;margin-bottom:.95rem;
   }
-  .audio-btn-play{
-    width:44px;height:44px;border-radius:50%;flex:0 0 auto;
-    border:none;cursor:pointer;
-    background:var(--gold);color:var(--bordeaux-ink);
-    display:inline-flex;align-items:center;justify-content:center;
-    transition:transform .12s ease,background .15s ease;
-  }
-  .audio-btn-play:hover{background:#dfbe72;transform:scale(1.04);}
-  .audio-btn-skip{
-    background:rgba(255,255,255,.1);color:#FAF5E8;
-    border:1px solid rgba(201,162,75,.28);border-radius:7px;
-    padding:6px 8px;cursor:pointer;
-    font-family:var(--f-ui);font-size:.76rem;font-weight:700;
-    white-space:nowrap;
-  }
-  .audio-btn-skip:hover{border-color:var(--gold);color:var(--gold);}
-  .audio-player__timeline{flex:1;min-width:120px;}
   .audio-player__range{
-    width:100%;accent-color:var(--gold);cursor:pointer;height:6px;
+    width:100%;height:6px;accent-color:var(--bordeaux);cursor:pointer;margin:0;
+  }
+  .reading-surface[data-reading-theme="notte"] .audio-player__range{
+    accent-color:var(--gold);
   }
   .audio-player__times{
     display:flex;justify-content:space-between;
-    font-family:var(--f-ui);font-size:.75rem;color:rgba(250,245,232,.78);
-    font-variant-numeric:tabular-nums;margin-top:2px;
-  }
-  .audio-btn-speed{
-    background:rgba(255,255,255,.1);color:var(--gold-light);
-    border:1px solid rgba(201,162,75,.36);border-radius:7px;
-    padding:6px 9px;cursor:pointer;min-width:46px;
-    font-family:var(--f-ui);font-size:.8rem;font-weight:700;
-  }
-  .audio-btn-speed:hover{border-color:var(--gold);}
-  .audio-note-auto{
-    margin-top:8px;font-family:var(--f-ui);font-size:.75rem;
-    color:rgba(250,245,232,.7);
+    font-family:var(--f-ui);font-size:.76rem;color:var(--surface-muted);
+    font-variant-numeric:tabular-nums;
   }
 
-  @media (max-width:520px){
-    .audio-player__controls{flex-wrap:wrap;}
-    .audio-player__timeline{order:4;flex-basis:100%;margin-top:4px;}
+  .audio-player__transport{
+    display:flex;align-items:center;justify-content:center;gap:.65rem;
+  }
+  @media (min-width:520px){
+    .audio-player__transport{gap:.95rem;}
+  }
+  .audio-player__btn{
+    width:54px;height:54px;border-radius:50%;flex:0 0 auto;
+    border:1px solid var(--bordeaux-deep);
+    background:var(--bordeaux-deep);color:#FFF7E4;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:transform .15s ease,box-shadow .2s ease,background-color .18s ease;
+  }
+  .audio-player__btn:hover{background:var(--bordeaux);transform:scale(1.04);}
+  .reading-surface[data-reading-theme="notte"] .audio-player__btn{
+    background:linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+    border-color:var(--gold-light);color:var(--bordeaux-ink);
+    box-shadow:0 0 20px rgba(201,162,75,.42);
+  }
+  .reading-surface[data-reading-theme="notte"] .audio-player__btn:hover{
+    box-shadow:0 0 28px rgba(201,162,75,.64);
+  }
+
+  .audio-player__icon-btn{
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid transparent;background:transparent;
+    color:var(--bordeaux-deep);
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;flex-shrink:0;padding:0;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+  }
+  .audio-player__icon-btn--track{width:38px;height:38px;}
+  .audio-player__icon-btn:hover:not(:disabled){
+    background:rgba(138,109,47,.14);border-color:rgba(138,109,47,.38);color:var(--gold-bronze);
+  }
+  .audio-player__icon-btn:active:not(:disabled){transform:scale(.95);}
+  .audio-player__icon-btn:disabled{opacity:.3;cursor:not-allowed;}
+  .reading-surface[data-reading-theme="notte"] .audio-player__icon-btn{color:var(--night-ink);}
+  .reading-surface[data-reading-theme="notte"] .audio-player__icon-btn:hover:not(:disabled){
+    background:rgba(201,162,75,.14);border-color:rgba(201,162,75,.38);color:var(--gold-light);
   }
 
   /* ---------- Chapter Illustration ---------- */
@@ -649,7 +725,11 @@
   resetBtn?.addEventListener('click', () => { sizeIdx = DEFAULT_SIZE; applySize(); });
   themeBtns.forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeBtn; applyTheme(); }));
 
-  // Book Reader + Persistent Audiobook Player
+  // Book Reader + Persistent Audiobook Player (1:1 da Hans Hayen)
+  const CHAPTER_KEY = 'ads_reader_chapter_idx';
+  const SPEED_KEY = 'ads_audio_speed';
+  const speeds = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
+
   const indexEl = document.querySelector('[data-chapter-index]');
   const mobileSelect = document.querySelector('[data-mobile-select]');
   const kickerEl = document.querySelector('[data-chapter-kicker]');
@@ -665,16 +745,21 @@
   let chapters = [];
   let activeIdx = 0;
   let activePartIdx = 0;
-  const speeds = [1, 1.25, 1.5];
-  let speedIdx = 0;
-  let lastSavedSec = -1;
+  let currentSpeed = 1;
+  try {
+    const savedSpd = Number(localStorage.getItem(SPEED_KEY) || 1);
+    if (speeds.includes(savedSpd)) currentSpeed = savedSpd;
+  } catch {}
 
-  const audio = document.createElement('audio');
-  audio.preload = 'metadata';
+  const persistentAudio = document.createElement('audio');
+  persistentAudio.preload = 'metadata';
 
   let uiSync = null;
   let uiDuration = null;
   let uiTime = null;
+  let uiRestore = null;
+  let uiSaveNow = null;
+  let uiClearSaved = null;
 
   function fmt(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -685,72 +770,96 @@
     return `${m}:${String(s).padStart(2,'0')}`;
   }
 
-  function saveBookmark(forceTime) {
-    try {
-      localStorage.setItem('ads_reader_pos', JSON.stringify({
-        idx: activeIdx,
-        part: activePartIdx,
-        time: typeof forceTime === 'number' ? forceTime : Math.floor(audio.currentTime || 0)
-      }));
-    } catch {}
+  function getArtworkUrl(ch) {
+    return ch && ch.illustration ? ch.illustration.src : '../img/copertina.webp?v=2';
   }
 
   function updateMediaSession(ch, track) {
     if (!('mediaSession' in navigator)) return;
     try {
-      const label = ch.isExtra ? ch.title : `Capitolo ${ch.number}: ${ch.title}`;
+      const artSrc = new URL(getArtworkUrl(ch), window.location.href).href;
+      const artType = artSrc.includes('.jpg') ? 'image/jpeg' : 'image/webp';
+      const label = ch.isExtra ? ch.title : `Capitolo ${ch.number} · ${ch.title}`;
       navigator.mediaSession.metadata = new MediaMetadata({
         title: ch.audioTracks.length > 1 ? `${label} (${track.label})` : label,
         artist: 'Sarah Tagliapietra',
         album: 'A Desert Story',
-        artwork: [{ src: '../img/copertina.webp?v=2', sizes: '900x1350', type: 'image/webp' }]
+        artwork: [{ src: artSrc, sizes: '800x800', type: artType }]
       });
-      navigator.mediaSession.setActionHandler('previoustrack', () => {
-        if (activePartIdx > 0) loadTrack(activePartIdx - 1, !audio.paused, 0);
-        else if (activeIdx > 0) renderChapter(activeIdx - 1, false, !audio.paused, 0);
+      navigator.mediaSession.setActionHandler('previoustrack', (activeIdx > 0 || activePartIdx > 0) ? () => {
+        if (activePartIdx > 0) loadTrack(activePartIdx - 1, !persistentAudio.paused);
+        else renderChapter(activeIdx - 1, false, !persistentAudio.paused, 0);
+      } : null);
+      navigator.mediaSession.setActionHandler('nexttrack', (activeIdx < chapters.length - 1 || activePartIdx < ch.audioTracks.length - 1) ? () => {
+        if (activePartIdx < ch.audioTracks.length - 1) loadTrack(activePartIdx + 1, !persistentAudio.paused);
+        else renderChapter(activeIdx + 1, false, !persistentAudio.paused, 0);
+      } : null);
+      navigator.mediaSession.setActionHandler('seekbackward', (details) => {
+        const offset = (details && details.seekOffset) || 15;
+        persistentAudio.currentTime = Math.max(0, persistentAudio.currentTime - offset);
+        uiTime && uiTime();
+        uiSaveNow && uiSaveNow();
       });
-      navigator.mediaSession.setActionHandler('nexttrack', () => {
-        if (activePartIdx < ch.audioTracks.length - 1) loadTrack(activePartIdx + 1, !audio.paused, 0);
-        else if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, false, !audio.paused, 0);
+      navigator.mediaSession.setActionHandler('seekforward', (details) => {
+        const offset = (details && details.seekOffset) || 15;
+        const maxDur = Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0 ? persistentAudio.duration : Infinity;
+        persistentAudio.currentTime = Math.min(maxDur, persistentAudio.currentTime + offset);
+        uiTime && uiTime();
+        uiSaveNow && uiSaveNow();
       });
     } catch {}
   }
 
-  audio.addEventListener('loadedmetadata', () => uiDuration && uiDuration());
-  audio.addEventListener('durationchange', () => uiDuration && uiDuration());
-  audio.addEventListener('timeupdate', () => {
-    uiTime && uiTime();
-    const curSec = Math.floor(audio.currentTime || 0);
-    if (Math.abs(curSec - lastSavedSec) >= 5) {
-      lastSavedSec = curSec;
-      saveBookmark(curSec);
-    }
-  });
-  audio.addEventListener('play', () => uiSync && uiSync());
-  audio.addEventListener('pause', () => { uiSync && uiSync(); saveBookmark(); });
-  audio.addEventListener('ended', () => {
-    uiSync && uiSync();
+  persistentAudio.addEventListener('loadedmetadata', () => uiDuration && uiDuration());
+  persistentAudio.addEventListener('durationchange', () => uiDuration && uiDuration());
+  persistentAudio.addEventListener('canplay', () => uiRestore && uiRestore());
+  persistentAudio.addEventListener('playing', () => uiRestore && uiRestore());
+  persistentAudio.addEventListener('timeupdate', () => uiTime && uiTime());
+  persistentAudio.addEventListener('seeked', () => uiSaveNow && uiSaveNow());
+  persistentAudio.addEventListener('play', () => uiSync && uiSync());
+  persistentAudio.addEventListener('pause', () => uiSync && uiSync());
+  persistentAudio.addEventListener('ended', () => {
+    uiClearSaved && uiClearSaved();
     const ch = chapters[activeIdx];
     if (ch && activePartIdx < ch.audioTracks.length - 1) {
-      loadTrack(activePartIdx + 1, true, 0);
+      const nextTrack = ch.audioTracks[activePartIdx + 1];
+      persistentAudio.src = nextTrack.url;
+      persistentAudio.playbackRate = currentSpeed;
+      persistentAudio.play().catch(() => {});
+      loadTrack(activePartIdx + 1, true);
     } else if (activeIdx < chapters.length - 1) {
+      const nextCh = chapters[activeIdx + 1];
+      const nextTrack = nextCh.audioTracks && nextCh.audioTracks[0];
+      if (nextTrack) {
+        persistentAudio.src = nextTrack.url;
+        persistentAudio.playbackRate = currentSpeed;
+        persistentAudio.play().catch(() => {});
+      }
       renderChapter(activeIdx + 1, false, true, 0);
+    } else {
+      uiSync && uiSync();
     }
   });
 
-  function loadTrack(partIdx, autoPlay, resumeSec) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !persistentAudio.paused) {
+      uiSaveNow && uiSaveNow();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    uiSaveNow && uiSaveNow();
+  });
+
+  function loadTrack(partIdx, autoPlay) {
     const ch = chapters[activeIdx];
     if (!ch || !ch.audioTracks || !ch.audioTracks[partIdx]) return;
     activePartIdx = partIdx;
     const track = ch.audioTracks[partIdx];
 
-    audioMount.innerHTML = '';
-    const box = document.createElement('div');
-    box.className = 'audio-player';
-
-    const labelText = ch.isExtra
-      ? `Ascolta: ${ch.title} (voce narrante AI)`
-      : `Ascolta il Capitolo ${ch.number} (voce narrante AI)`;
+    const isFirst = activeIdx === 0 && activePartIdx === 0;
+    const isLast = activeIdx === chapters.length - 1 && activePartIdx === ch.audioTracks.length - 1;
+    const artworkSrc = getArtworkUrl(ch);
+    const chapterLabel = ch.isExtra ? ch.title : `Capitolo ${ch.number} · ${ch.title}`;
 
     let partsHtml = '';
     if (ch.audioTracks.length > 1) {
@@ -759,111 +868,235 @@
       ).join('')}</div>`;
     }
 
-    box.innerHTML = `
-      <div class="audio-player__top">
-        <span class="audio-player__label">${labelText}</span>
-        <a class="audio-player__dl" href="${track.url}" download>Scarica MP3</a>
+    audioMount.innerHTML = '';
+    const player = document.createElement('div');
+    player.className = 'audio-player audio-player--spotify';
+    player.innerHTML = `
+      <div class="audio-player__artwork-wrap">
+        <img src="${artworkSrc}" alt="${ch.illustration ? ch.illustration.alt : 'Copertina di A Desert Story'}" class="audio-player__artwork" width="300" height="300" loading="lazy" />
+      </div>
+      <div class="audio-player__header">
+        <span class="audio-player__label">${chapterLabel}</span>
+        <div class="audio-player__tools">
+          <select class="audio-player__speed-select" data-speed aria-label="Cambia velocità">
+            ${speeds.map(s => `<option value="${s}" ${s === currentSpeed ? 'selected' : ''}>${s}x</option>`).join('')}
+          </select>
+          <a class="audio-player__dl" href="${track.url}" download>Scarica MP3</a>
+        </div>
       </div>
       ${partsHtml}
-      <div class="audio-player__controls">
-        <button type="button" class="audio-btn-play" aria-label="Riproduci o metti in pausa">
-          <svg data-play width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5L13.5 8 4 13.5V2.5z"/></svg>
-          <svg data-pause class="is-hidden" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2.5h3v11h-3v-11zm6 0h3v11h-3v-11z"/></svg>
-        </button>
-        <button type="button" class="audio-btn-skip" data-back>-15s</button>
-        <button type="button" class="audio-btn-skip" data-fwd>+15s</button>
-        <div class="audio-player__timeline">
-          <input type="range" class="audio-player__range" min="0" max="100" value="0" step="0.1" aria-label="Posizione audio">
-          <div class="audio-player__times">
-            <span data-cur>0:00</span>
-            <span data-dur>${track.duration}</span>
-          </div>
+      <div class="audio-player__timeline">
+        <input type="range" class="audio-player__range" min="0" max="100" value="0" step="0.1" aria-label="Posizione nella traccia audio" />
+        <div class="audio-player__times">
+          <span data-cur>0:00</span>
+          <span data-dur>${track.duration}</span>
         </div>
-        <button type="button" class="audio-btn-speed" aria-label="Velocità di ascolto">${speeds[speedIdx]}x</button>
       </div>
-      <div class="audio-note-auto">Riproduzione continua attiva: al termine passa automaticamente al capitolo successivo.</div>
+      <div class="audio-player__transport">
+        <button type="button" class="audio-player__icon-btn audio-player__icon-btn--track" data-ch-prev ${isFirst ? 'disabled' : ''} aria-label="Capitolo precedente">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="3" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
+            <path d="M14.5 4.2L6.8 9L14.5 13.8V4.2Z" fill="currentColor" />
+          </svg>
+        </button>
+        <button type="button" class="audio-player__icon-btn" data-jump="-15" aria-label="Indietro 15 secondi">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M8.4 7.7A9.5 9.5 0 1 1 5.1 16.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+            <path d="M8.8 4.6L7.9 8.2L11.5 8.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
+          </svg>
+        </button>
+        <button type="button" class="audio-player__btn" aria-label="Riproduci">
+          <svg data-play width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M6 3.8L16.5 10L6 16.2V3.8Z" />
+          </svg>
+          <svg data-pause class="is-hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="4.5" y="3.8" width="3.8" height="12.4" rx="1" />
+            <rect x="11.7" y="3.8" width="3.8" height="12.4" rx="1" />
+          </svg>
+        </button>
+        <button type="button" class="audio-player__icon-btn" data-jump="15" aria-label="Avanti 15 secondi">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M19.6 7.7A9.5 9.5 0 1 0 22.9 16.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+            <path d="M19.2 4.6L20.1 8.2L16.5 8.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
+          </svg>
+        </button>
+        <button type="button" class="audio-player__icon-btn audio-player__icon-btn--track" data-ch-next ${isLast ? 'disabled' : ''} aria-label="Capitolo successivo">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3.5 4.2L11.2 9L3.5 13.8V4.2Z" fill="currentColor" />
+            <rect x="13" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
     `;
 
-    audioMount.appendChild(box);
+    audioMount.appendChild(player);
 
-    box.querySelectorAll('[data-part]').forEach(btn => {
+    const playBtn = player.querySelector('.audio-player__btn');
+    const iconPlay = player.querySelector('[data-play]');
+    const iconPause = player.querySelector('[data-pause]');
+    const seek = player.querySelector('.audio-player__range');
+    const cur = player.querySelector('[data-cur]');
+    const dur = player.querySelector('[data-dur]');
+    const speedSelect = player.querySelector('[data-speed]');
+    const jumpBtns = player.querySelectorAll('[data-jump]');
+    const chPrevBtn = player.querySelector('[data-ch-prev]');
+    const chNextBtn = player.querySelector('[data-ch-next]');
+
+    player.querySelectorAll('[data-part]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextP = Number(btn.dataset.part);
-        if (nextP !== activePartIdx) loadTrack(nextP, !audio.paused, 0);
+        if (nextP !== activePartIdx) loadTrack(nextP, !persistentAudio.paused);
       });
     });
 
-    const playBtn = box.querySelector('.audio-btn-play');
-    const iconPlay = box.querySelector('[data-play]');
-    const iconPause = box.querySelector('[data-pause]');
-    const seek = box.querySelector('.audio-player__range');
-    const curEl = box.querySelector('[data-cur]');
-    const durEl = box.querySelector('[data-dur]');
-    const speedBtn = box.querySelector('.audio-btn-speed');
-    const backBtn = box.querySelector('[data-back]');
-    const fwdBtn = box.querySelector('[data-fwd]');
+    let isSeeking = false;
+    const posKey = `ads_audio_pos:${track.url}`;
+    let lastSavedAt = 0;
+    let pendingRestore = 0;
 
-    uiSync = () => {
-      const playing = !audio.paused;
+    if (!autoPlay) {
+      try {
+        const saved = Number(localStorage.getItem(posKey) || 0);
+        if (Number.isFinite(saved) && saved > 1) {
+          pendingRestore = saved;
+          cur.textContent = fmt(pendingRestore);
+        }
+      } catch {}
+    }
+
+    const savePos = (t) => {
+      try {
+        if (Number.isFinite(t) && t > 1) localStorage.setItem(posKey, String(Math.floor(t)));
+        else localStorage.removeItem(posKey);
+      } catch {}
+    };
+
+    const tryRestore = () => {
+      if (pendingRestore <= 1 || autoPlay) return;
+      if (!Number.isFinite(persistentAudio.duration) || persistentAudio.duration <= 0) return;
+      if (pendingRestore >= persistentAudio.duration - 2) {
+        pendingRestore = 0;
+        return;
+      }
+      try { persistentAudio.currentTime = pendingRestore; } catch {}
+      cur.textContent = fmt(pendingRestore);
+      seek.value = String((pendingRestore / persistentAudio.duration) * 100);
+      if (Math.abs(persistentAudio.currentTime - pendingRestore) < 2.5) {
+        pendingRestore = 0;
+      }
+    };
+
+    const sync = () => {
+      const playing = !persistentAudio.paused;
       iconPlay.classList.toggle('is-hidden', playing);
       iconPause.classList.toggle('is-hidden', !playing);
+      playBtn.setAttribute('aria-label', playing ? 'Metti in pausa' : 'Riproduci');
+      if (!playing && pendingRestore <= 1) savePos(persistentAudio.currentTime);
+    };
+
+    const applySeek = () => {
+      if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
+        pendingRestore = 0;
+        const target = (Number(seek.value) / 100) * persistentAudio.duration;
+        cur.textContent = fmt(target);
+        persistentAudio.currentTime = target;
+        savePos(target);
+      }
+    };
+
+    uiSync = sync;
+    uiRestore = tryRestore;
+    uiSaveNow = () => {
+      if (pendingRestore <= 1 && persistentAudio.currentTime > 1) {
+        savePos(persistentAudio.currentTime);
+      }
+    };
+    uiClearSaved = () => {
+      pendingRestore = 0;
+      savePos(0);
     };
     uiDuration = () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        durEl.textContent = fmt(audio.duration);
+      if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
+        dur.textContent = fmt(persistentAudio.duration);
+        tryRestore();
       }
     };
     uiTime = () => {
-      curEl.textContent = fmt(audio.currentTime);
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        seek.value = String((audio.currentTime / audio.duration) * 100);
+      if (isSeeking) return;
+      if (pendingRestore > 1 && persistentAudio.currentTime < 1) return;
+      cur.textContent = fmt(persistentAudio.currentTime);
+      if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
+        seek.value = String((persistentAudio.currentTime / persistentAudio.duration) * 100);
+      }
+      const now = Date.now();
+      if (now - lastSavedAt >= 1000) {
+        lastSavedAt = now;
+        savePos(persistentAudio.currentTime);
       }
     };
 
-    const absUrl = new URL(track.url, window.location.href).href;
-    if (audio.src !== absUrl) {
-      audio.src = track.url;
-      audio.load();
+    const resolvedUrl = new URL(track.url, window.location.href).href;
+    if (persistentAudio.src !== resolvedUrl) {
+      persistentAudio.src = track.url;
+      if (!autoPlay) {
+        persistentAudio.pause();
+        persistentAudio.load();
+      }
     }
-    audio.playbackRate = speeds[speedIdx];
+    persistentAudio.playbackRate = currentSpeed;
+    speedSelect.value = String(currentSpeed);
+    if (persistentAudio.readyState >= 1) uiDuration();
+    sync();
+    updateMediaSession(ch, track);
 
-    if (resumeSec && resumeSec > 2) {
-      const setTime = () => {
-        if (Number.isFinite(audio.duration) && resumeSec < audio.duration - 3) {
-          audio.currentTime = resumeSec;
-        }
-        audio.removeEventListener('loadedmetadata', setTime);
-      };
-      if (audio.readyState >= 1) setTime();
-      else audio.addEventListener('loadedmetadata', setTime);
+    if (autoPlay && persistentAudio.paused) {
+      persistentAudio.play().catch(() => {});
     }
 
     playBtn.addEventListener('click', () => {
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
+      if (persistentAudio.paused) persistentAudio.play().catch(() => {});
+      else persistentAudio.pause();
     });
-    backBtn.addEventListener('click', () => { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15); });
-    fwdBtn.addEventListener('click', () => {
-      if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 15);
+    seek.addEventListener('pointerdown', () => { isSeeking = true; });
+    seek.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
+    seek.addEventListener('input', applySeek);
+    seek.addEventListener('change', () => { applySeek(); isSeeking = false; });
+    seek.addEventListener('pointerup', () => { isSeeking = false; });
+    seek.addEventListener('touchend', () => { isSeeking = false; });
+    jumpBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pendingRestore = 0;
+        const delta = Number(btn.dataset.jump || 0);
+        const maxDur = Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0 ? persistentAudio.duration : Infinity;
+        const nextTime = Math.max(0, Math.min(maxDur, persistentAudio.currentTime + delta));
+        persistentAudio.currentTime = nextTime;
+        cur.textContent = fmt(nextTime);
+        if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
+          seek.value = String((nextTime / persistentAudio.duration) * 100);
+        }
+        savePos(nextTime);
+      });
     });
-    seek.addEventListener('input', () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        audio.currentTime = (Number(seek.value) / 100) * audio.duration;
-      }
+    chPrevBtn?.addEventListener('click', () => {
+      if (activePartIdx > 0) loadTrack(activePartIdx - 1, !persistentAudio.paused);
+      else if (activeIdx > 0) renderChapter(activeIdx - 1, true, !persistentAudio.paused, 0);
     });
-    speedBtn.addEventListener('click', () => {
-      speedIdx = (speedIdx + 1) % speeds.length;
-      audio.playbackRate = speeds[speedIdx];
-      speedBtn.textContent = speeds[speedIdx] + 'x';
+    chNextBtn?.addEventListener('click', () => {
+      if (activePartIdx < ch.audioTracks.length - 1) loadTrack(activePartIdx + 1, !persistentAudio.paused);
+      else if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !persistentAudio.paused, 0);
     });
-
-    updateMediaSession(ch, track);
-    uiSync();
-    if (autoPlay) audio.play().catch(() => {});
-    saveBookmark(resumeSec || 0);
+    speedSelect.addEventListener('change', () => {
+      const nextSpeed = Number(speedSelect.value);
+      if (!speeds.includes(nextSpeed)) return;
+      currentSpeed = nextSpeed;
+      persistentAudio.playbackRate = nextSpeed;
+      try { localStorage.setItem(SPEED_KEY, String(nextSpeed)); } catch {}
+    });
   }
 
-  function renderChapter(idx, scrollTop, autoPlay, resumeSec, partIdx) {
+  function renderChapter(idx, scrollTop, autoPlay, partIdx) {
     if (idx < 0 || idx >= chapters.length) return;
     activeIdx = idx;
     const ch = chapters[idx];
@@ -871,11 +1104,8 @@
     kickerEl.textContent = ch.isExtra ? 'Appendice' : `Capitolo ${ch.number} di 16`;
     titleEl.textContent = ch.title;
 
-    if (ch.illustration) {
-      illMount.innerHTML = `<figure class="chapter-ill"><img src="${ch.illustration.src}" alt="${ch.illustration.alt}" loading="lazy"></figure>`;
-    } else {
-      illMount.innerHTML = '';
-    }
+    // L'illustrazione del capitolo è già mostrata in grande nel player Spotify; evitiamo doppioni
+    illMount.innerHTML = '';
 
     bodyEl.innerHTML = ch.html;
     endBox.classList.toggle('is-hidden', idx < 15);
@@ -891,7 +1121,12 @@
       history.replaceState(null, '', '#' + ch.slug);
     }
 
-    loadTrack(partIdx || 0, !!autoPlay, resumeSec || 0);
+    try {
+      localStorage.setItem(CHAPTER_KEY, String(activeIdx));
+      sessionStorage.setItem(CHAPTER_KEY, String(activeIdx));
+    } catch {}
+
+    loadTrack(partIdx || 0, !!autoPlay);
 
     if (scrollTop && articleEl) {
       articleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -899,10 +1134,10 @@
   }
 
   prevBtn.addEventListener('click', () => {
-    if (activeIdx > 0) renderChapter(activeIdx - 1, true, !audio.paused, 0, 0);
+    if (activeIdx > 0) renderChapter(activeIdx - 1, true, !persistentAudio.paused, 0);
   });
   nextBtn.addEventListener('click', () => {
-    if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !audio.paused, 0, 0);
+    if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !persistentAudio.paused, 0);
   });
 
   fetch('book-data.json')
@@ -921,7 +1156,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.innerHTML = `<span>${ch.isExtra ? '' : `<span class="chapter-index__num">${ch.number}.</span>`}${ch.title}</span><span class="chapter-index__dur">${durLabel}</span>`;
-        btn.addEventListener('click', () => renderChapter(i, true, false, 0, 0));
+        btn.addEventListener('click', () => renderChapter(i, true, false, 0));
         li.appendChild(btn);
         indexEl.appendChild(li);
 
@@ -932,29 +1167,25 @@
       });
 
       mobileSelect.addEventListener('change', () => {
-        renderChapter(Number(mobileSelect.value), true, false, 0, 0);
+        renderChapter(Number(mobileSelect.value), true, false, 0);
       });
 
-      // Determine starting chapter: URL hash > saved bookmark > Chapter 1
       let startIdx = 0;
-      let startPart = 0;
-      let startSec = 0;
       const hash = window.location.hash.replace(/^#/, '').trim();
       if (hash) {
         const found = chapters.findIndex(c => c.slug === hash);
         if (found >= 0) startIdx = found;
       } else {
         try {
-          const saved = JSON.parse(localStorage.getItem('ads_reader_pos') || 'null');
-          if (saved && Number.isInteger(saved.idx) && saved.idx >= 0 && saved.idx < chapters.length) {
-            startIdx = saved.idx;
-            startPart = saved.part || 0;
-            startSec = saved.time || 0;
+          const rawIdx = localStorage.getItem(CHAPTER_KEY) ?? sessionStorage.getItem(CHAPTER_KEY);
+          if (rawIdx !== null) {
+            const saved = Number(rawIdx);
+            if (Number.isInteger(saved) && saved >= 0 && saved < chapters.length) startIdx = saved;
           }
         } catch {}
       }
 
-      renderChapter(startIdx, false, false, startSec, startPart);
+      renderChapter(startIdx, false, false, 0);
     })
     .catch(() => {
       bodyEl.innerHTML = '<p>Impossibile caricare i capitoli al momento. Riprova tra qualche secondo.</p>';
