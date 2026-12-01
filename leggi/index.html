@@ -393,16 +393,6 @@
     background:#1C2432;border-color:rgba(201,162,75,.38);color:var(--night-ink);color-scheme:dark;
   }
 
-  .audio-player__dl{
-    height:32px;padding:0 .7rem;border-radius:8px;
-    display:inline-flex;align-items:center;gap:.35rem;
-    font-family:var(--f-ui);font-size:.78rem;font-weight:700;
-    color:inherit;opacity:.82;text-decoration:none;
-    border:1px solid var(--surface-border);background:var(--surface-card);
-    transition:all .15s ease;
-  }
-  .audio-player__dl:hover{opacity:1;border-color:var(--gold);color:var(--surface-accent);}
-
   .audio-parts{
     display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:1rem;
   }
@@ -770,15 +760,17 @@
     return `${m}:${String(s).padStart(2,'0')}`;
   }
 
-  function getArtworkUrl(ch) {
-    return ch && ch.illustration ? ch.illustration.src : '../img/copertina.webp?v=2';
+  function getArtworkUrl(ch, track) {
+    if (track && track.coverUrl) return track.coverUrl;
+    if (ch && ch.coverUrl) return ch.coverUrl;
+    return '../img/capitoli/cap_01.jpg';
   }
 
   function updateMediaSession(ch, track) {
     if (!('mediaSession' in navigator)) return;
     try {
-      const artSrc = new URL(getArtworkUrl(ch), window.location.href).href;
-      const artType = artSrc.includes('.jpg') ? 'image/jpeg' : 'image/webp';
+      const artSrc = new URL(getArtworkUrl(ch, track), window.location.href).href;
+      const artType = 'image/jpeg';
       const label = ch.isExtra ? ch.title : `Capitolo ${ch.number} · ${ch.title}`;
       navigator.mediaSession.metadata = new MediaMetadata({
         title: ch.audioTracks.length > 1 ? `${label} (${track.label})` : label,
@@ -858,7 +850,7 @@
 
     const isFirst = activeIdx === 0 && activePartIdx === 0;
     const isLast = activeIdx === chapters.length - 1 && activePartIdx === ch.audioTracks.length - 1;
-    const artworkSrc = getArtworkUrl(ch);
+    const artworkSrc = getArtworkUrl(ch, track);
     const chapterLabel = ch.isExtra ? ch.title : `Capitolo ${ch.number} · ${ch.title}`;
 
     let partsHtml = '';
@@ -873,7 +865,7 @@
     player.className = 'audio-player audio-player--spotify';
     player.innerHTML = `
       <div class="audio-player__artwork-wrap">
-        <img src="${artworkSrc}" alt="${ch.illustration ? ch.illustration.alt : 'Copertina di A Desert Story'}" class="audio-player__artwork" width="300" height="300" loading="lazy" />
+        <img src="${artworkSrc}" alt="${chapterLabel}" class="audio-player__artwork" width="300" height="300" loading="lazy" />
       </div>
       <div class="audio-player__header">
         <span class="audio-player__label">${chapterLabel}</span>
@@ -881,7 +873,6 @@
           <select class="audio-player__speed-select" data-speed aria-label="Cambia velocità">
             ${speeds.map(s => `<option value="${s}" ${s === currentSpeed ? 'selected' : ''}>${s}x</option>`).join('')}
           </select>
-          <a class="audio-player__dl" href="${track.url}" download>Scarica MP3</a>
         </div>
       </div>
       ${partsHtml}
