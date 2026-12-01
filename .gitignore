@@ -1,4 +1,6 @@
 shots/
 .DS_Store
+audiolibro
+audiolibro/
 download/*
 !download/A-Desert-Story_Estratto.pdf
