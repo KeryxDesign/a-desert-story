@@ -13,12 +13,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Leggi e ascolta gratis · A Desert Story di Sarah Tagliapietra</title>
-<meta name="description" content="Leggi online e ascolta gratis l'audiolibro integrale di A Desert Story di Sarah Tagliapietra: tutti i 16 capitoli, le 8 illustrazioni originali e oltre 8 ore e mezza di lettura recitata.">
+<title>Ascolta l'audiolibro gratis · A Desert Story di Sarah Tagliapietra</title>
+<meta name="description" content="Ascolta gratis l'audiolibro integrale di A Desert Story di Sarah Tagliapietra: tutti i 16 capitoli recitati online senza registrazione (8 ore e 41 minuti).">
 <link rel="canonical" href="https://adesertstory.com/leggi/">
 <meta property="og:type" content="book">
-<meta property="og:title" content="Leggi e ascolta gratis · A Desert Story">
-<meta property="og:description" content="Il romanzo completo e l'audiolibro integrale di A Desert Story di Sarah Tagliapietra, gratis online senza registrazione.">
+<meta property="og:title" content="Audiolibro integrale gratis · A Desert Story">
+<meta property="og:description" content="Ascolta gratis online tutti i 16 capitoli dell'audiolibro di A Desert Story di Sarah Tagliapietra, senza registrazione.">
 <meta property="og:image" content="https://adesertstory.com/img/og.jpg?v=2">
 <meta property="og:url" content="https://adesertstory.com/leggi/">
 <meta property="og:locale" content="it_IT">
@@ -122,7 +122,7 @@
   .reader-hero{
     background:radial-gradient(ellipse at top center, #701919 0%, var(--bordeaux-deep) 58%, #2E0909 100%);
     color:var(--cream);
-    padding:52px 20px 44px;
+    padding:48px 20px 42px;
     border-bottom:1px solid rgba(201,162,75,.32);
   }
   .wrap{max-width:var(--maxw);margin:0 auto;}
@@ -160,21 +160,22 @@
   .hero-link-amz{
     font-family:var(--f-ui);font-size:.86rem;font-weight:700;
     color:var(--cream);text-decoration:underline;text-underline-offset:3px;
-    opacity:.88;margin-left:4px;
+    opacity:.9;margin-left:4px;
   }
   .hero-link-amz:hover{color:var(--gold);opacity:1;}
 
   @media (max-width:680px){
-    .reader-hero{padding:36px 18px 34px;}
+    .reader-hero{padding:34px 18px 32px;}
     .reader-hero-grid{grid-template-columns:1fr;gap:18px;}
     .reader-hero-cover{width:96px;}
   }
 
-  /* ---------- Reading Surface & Themes ---------- */
+  /* ---------- Reading / Listening Surface & Themes ---------- */
   .reading-surface{
-    padding:28px 20px 76px;
+    padding:32px 20px 88px;
     background:var(--paper);
     color:var(--bordeaux-ink);
+    font-size:var(--reader-size);
     transition:background .2s ease,color .2s ease;
     --surface-card:#FFFFFF;
     --surface-border:rgba(138,109,47,.26);
@@ -205,33 +206,73 @@
     --surface-btn-active-ink:#1C120B;
   }
 
-  /* ---------- Reading Toolbar ---------- */
-  .reading-toolbar{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-    gap:14px;padding:12px 16px;margin-bottom:26px;
-    background:var(--surface-card);
-    border:1px solid var(--surface-border);
-    border-radius:10px;
+  /* ---------- Accessibility Floater (fisso in basso a sinistra, 1:1 da Hans Hayen) ---------- */
+  .reading-floater{
+    position:fixed;
+    left:16px;
+    bottom:calc(16px + env(safe-area-inset-bottom));
+    z-index:95;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.6rem;
   }
-  .reading-toolbar__group{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  .reading-fab{
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(180deg, #6B1616 0%, #4A0E0E 100%);
+    color:var(--gold-light);
+    border:1.5px solid var(--gold);
+    box-shadow:0 8px 24px rgba(42,26,18,.38), 0 0 14px rgba(201,162,75,.24);
+    font-family:var(--f-body);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:transform .16s ease,box-shadow .2s ease,background-color .18s ease;
+  }
+  .reading-fab:hover{
+    transform:translateY(-1px);
+    box-shadow:0 10px 28px rgba(42,26,18,.48), 0 0 20px rgba(201,162,75,.4);
+  }
+  .reading-fab[aria-expanded="true"]{
+    background:var(--gold);
+    color:var(--bordeaux-ink);
+  }
+  .reading-popover{
+    width:min(286px, calc(100vw - 32px));
+    padding:.95rem 1rem;
+    background:var(--surface-card);
+    color:inherit;
+    border:1px solid rgba(201,162,75,.48);
+    border-radius:12px;
+    box-shadow:0 16px 38px rgba(42,26,18,.28), 0 4px 12px rgba(42,26,18,.14);
+    display:flex;flex-direction:column;gap:.75rem;
+  }
+  .reading-surface[data-reading-theme="notte"] .reading-popover{
+    background:#1C2432;
+    border-color:rgba(201,162,75,.42);
+    box-shadow:0 18px 42px rgba(0,0,0,.6);
+  }
+  .reading-popover__row{
+    display:flex;flex-direction:column;gap:.4rem;
   }
   .reading-toolbar__label{
-    font-family:var(--f-ui);font-size:.82rem;font-weight:700;
-    color:var(--surface-muted);margin-right:2px;
+    font-family:var(--f-ui);font-size:.72rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--surface-muted);
+  }
+  .reading-toolbar__group{
+    display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;
   }
   .tool-btn{
-    font-family:var(--f-ui);font-size:.84rem;font-weight:700;
-    padding:6px 12px;border-radius:7px;cursor:pointer;
+    min-height:34px;padding:.3rem .68rem;border-radius:8px;
     border:1px solid var(--surface-border);
-    background:var(--surface-btn-bg);color:inherit;
-    transition:all .15s ease;
+    background:transparent;color:inherit;
+    font-family:var(--f-ui);font-size:.8rem;font-weight:700;
+    cursor:pointer;transition:all .15s ease;
   }
   .tool-btn:hover{border-color:var(--gold);}
   .tool-btn[aria-pressed="true"]{
     background:var(--surface-btn-active);
-    color:var(--surface-btn-active-ink);
     border-color:var(--surface-btn-active);
+    color:var(--surface-btn-active-ink);
   }
 
   /* ---------- Mobile Chapter Selector ---------- */
@@ -250,9 +291,9 @@
     background:var(--surface-card);color:inherit;
   }
 
-  /* ---------- 2-Column Reader Layout ---------- */
+  /* ---------- 2-Column Layout ---------- */
   .reader-layout{
-    display:grid;grid-template-columns:280px minmax(0,1fr);
+    display:grid;grid-template-columns:290px minmax(0,1fr);
     gap:36px;align-items:start;
   }
   .reader-sidebar{
@@ -263,7 +304,7 @@
     max-height:calc(100vh - 96px);overflow-y:auto;
   }
   .reader-sidebar__title{
-    font-family:var(--f-head);font-size:1.15rem;font-weight:700;
+    font-family:var(--f-head);font-size:1.18rem;font-weight:700;
     color:var(--surface-accent);padding:0 8px 10px;
     border-bottom:1px solid var(--surface-border);margin-bottom:10px;
   }
@@ -275,12 +316,10 @@
     display:flex;align-items:baseline;justify-content:space-between;gap:8px;
     padding:8px 10px;border-radius:8px;border:1px solid transparent;
     background:transparent;color:inherit;
-    font-family:var(--f-ui);font-size:.87rem;line-height:1.35;
+    font-family:var(--f-ui);font-size:.88rem;line-height:1.35;
     transition:all .15s ease;
   }
-  .chapter-index button:hover{
-    background:var(--surface-btn-bg);
-  }
+  .chapter-index button:hover{background:var(--surface-btn-bg);}
   .chapter-index button.is-active{
     background:var(--surface-btn-active);
     color:var(--surface-btn-active-ink);
@@ -299,15 +338,15 @@
     .mobile-chapter-bar{display:block;}
   }
 
-  /* ---------- Active Chapter Article ---------- */
+  /* ---------- Active Track Card ---------- */
   .reader-article{
     max-width:740px;width:100%;margin:0 auto;
     background:var(--surface-card);
     border:1px solid var(--surface-border);
-    border-radius:14px;padding:36px 40px 42px;
+    border-radius:14px;padding:34px 38px 38px;
   }
   @media (max-width:680px){
-    .reader-article{padding:24px 18px 30px;border-radius:10px;}
+    .reader-article{padding:24px 18px 28px;border-radius:10px;}
   }
   .chapter-kicker{
     font-family:var(--f-ui);font-size:.78rem;font-weight:700;
@@ -316,7 +355,7 @@
   }
   .reading-surface[data-reading-theme="notte"] .chapter-kicker{color:var(--gold);}
   .chapter-title{
-    font-family:var(--f-head);font-size:clamp(1.85rem, 3.6vw, 2.55rem);
+    font-family:var(--f-head);font-size:clamp(1.85rem, 3.6vw, 2.5rem);
     line-height:1.15;margin:0 0 22px;color:var(--surface-accent);font-weight:700;
   }
 
@@ -324,7 +363,7 @@
   .audio-player{
     border-radius:14px;
     padding:1.5rem 1.25rem 1.4rem;
-    margin-bottom:28px;
+    margin-bottom:26px;
     border:1px solid var(--surface-border);
     background:var(--paper);
     color:var(--bordeaux-ink);
@@ -351,7 +390,7 @@
   }
   .audio-player__artwork{
     width:100%;max-width:260px;aspect-ratio:1/1;
-    border-radius:14px;object-fit:cover;object-position:center top;
+    border-radius:14px;object-fit:cover;
     border:1px solid rgba(201,162,75,.55);
     box-shadow:0 16px 36px rgba(42,26,18,.22), 0 4px 12px rgba(42,26,18,.12);
     display:block;
@@ -468,36 +507,35 @@
     background:rgba(201,162,75,.14);border-color:rgba(201,162,75,.38);color:var(--gold-light);
   }
 
-  /* ---------- Chapter Illustration ---------- */
-  .chapter-ill{
-    margin:0 auto 28px;max-width:440px;text-align:center;
+  /* ---------- Book Prose (assaggio gratuito Capp. 1-4) ---------- */
+  .sample-badge{
+    display:inline-block;
+    font-family:var(--f-ui);font-size:.74rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold-bronze);margin:6px 0 18px;
+    padding:4px 10px;border-radius:999px;
+    border:1px solid var(--surface-border);
+    background:var(--surface-btn-bg);
   }
-  .chapter-ill img{
-    width:100%;border-radius:10px;
-    border:1px solid rgba(201,162,75,.48);
-    box-shadow:0 12px 28px rgba(42,26,18,.14);
-  }
-
-  /* ---------- Book Prose ---------- */
+  .reading-surface[data-reading-theme="notte"] .sample-badge{color:var(--gold-light);}
   .book-prose{
     font-family:var(--f-body);
     font-size:var(--reader-size);
     line-height:1.78;
+    margin-bottom:26px;
   }
-  .book-prose p{
-    margin:0 0 1.15em;
-  }
+  .book-prose p{margin:0 0 1.15em;}
   .book-prose .book-subhead{
     font-family:var(--f-head);font-size:1.45em;font-weight:700;
     color:var(--surface-accent);margin:1.7em 0 .7em;
     padding-top:.4em;border-top:1px solid var(--surface-border);
   }
 
-  /* ---------- Pager & End Card ---------- */
+  /* ---------- Pager & Book CTA Box ---------- */
   .chapter-pager{
     display:flex;align-items:center;justify-content:space-between;
     gap:12px;flex-wrap:wrap;
-    margin-top:36px;padding-top:24px;
+    margin-top:22px;padding-top:20px;
     border-top:1px solid var(--surface-border);
   }
   .btn-pager{
@@ -517,21 +555,32 @@
   }
   .btn-pager:disabled{opacity:.4;cursor:not-allowed;}
 
-  .end-gift-box{
-    margin-top:32px;padding:22px 24px;border-radius:12px;
+  .book-cta-box{
+    margin-top:28px;padding:22px 24px;border-radius:12px;
     background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.42);
   }
-  .end-gift-box h3{
+  .book-cta-box h3{
     font-family:var(--f-head);font-size:1.35rem;margin:0 0 8px;color:var(--surface-accent);
   }
-  .end-gift-box p{margin:0 0 14px;font-size:.96rem;}
+  .book-cta-box p{margin:0 0 16px;font-size:.95em;}
+  .book-cta-actions{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  }
   .btn-gold{
-    display:inline-block;font-family:var(--f-ui);font-weight:700;font-size:.92rem;
+    display:inline-block;font-family:var(--f-ui);font-weight:700;font-size:.9rem;
     background:var(--gold);color:var(--bordeaux-ink);
-    padding:11px 20px;border-radius:8px;text-decoration:none;
+    padding:11px 18px;border-radius:8px;text-decoration:none;
     transition:background .15s ease;
   }
   .btn-gold:hover{background:#dfbe72;}
+  .btn-outline-link{
+    display:inline-block;font-family:var(--f-ui);font-weight:700;font-size:.88rem;
+    color:inherit;text-decoration:none;
+    padding:10px 16px;border-radius:8px;
+    border:1px solid var(--surface-border);
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .btn-outline-link:hover{border-color:var(--gold);color:var(--surface-accent);}
 
   /* ---------- Footer ---------- */
   footer{
@@ -566,10 +615,10 @@
         <li><a href="../index.html#la-storia">La storia</a></li>
         <li><a href="../index.html#le-prove">Le prove</a></li>
         <li><a href="../index.html#personaggi">I personaggi</a></li>
-        <li><a href="../index.html#autrice">L'autrice</a></li>
-        <li><a href="./" class="active">Leggi e ascolta gratis</a></li>
+        <li><a href="../estratto/index.html">Estratto</a></li>
+        <li><a href="./" class="active">Audiolibro gratis</a></li>
       </ul>
-      <a href="https://www.amazon.it/dp/B0HKR9F6R9" target="_blank" rel="noopener" class="nav-cta">Compra su Amazon</a>
+      <a href="https://www.amazon.it/dp/B0HKR9F6R9" target="_blank" rel="noopener" class="nav-cta">Compra il libro</a>
     </div>
   </div>
 </nav>
@@ -578,16 +627,16 @@
   <div class="wrap reader-hero-grid">
     <img class="reader-hero-cover" src="../img/copertina.webp?v=2" width="900" height="1350" alt="Copertina di A Desert Story di Sarah Tagliapietra">
     <div>
-      <span class="eyebrow">Edizione integrale gratuita · Libro + Audiolibro</span>
-      <h1>Leggi e ascolta A Desert Story</h1>
+      <span class="eyebrow">Audiolibro integrale gratis · Assaggio testo Capp. 1–4</span>
+      <h1>Ascolta A Desert Story</h1>
       <p>
-        Qui trovi tutti i 16 capitoli di <em>A Desert Story</em> di Sarah Tagliapietra, le 8 illustrazioni originali a colori e l'audiolibro completo recitato da una voce narrante AI (8 ore e 41 minuti). Tutto libero e gratuito, senza registrazione, da telefono o computer.
+        Qui puoi ascoltare gratis tutti i 16 capitoli dell'audiolibro integrale di <em>A Desert Story</em> di Sarah Tagliapietra (8 ore e 41 minuti, voce narrante AI recitata) e leggere liberamente l'assaggio scritto dei primi 4 capitoli, fino a Freeze.
       </p>
       <div class="hero-pills">
-        <span class="hero-pill">16 capitoli integrali</span>
-        <span class="hero-pill">Audiolibro 8h 41m</span>
+        <span class="hero-pill">Audiolibro integrale 8h 41m</span>
+        <span class="hero-pill">Assaggio scritto Capp. 1–4</span>
         <span class="hero-pill">Gratis senza account</span>
-        <a class="hero-link-amz" href="https://www.amazon.it/dp/B0HKR9F6R9" target="_blank" rel="noopener">Vuoi il cartaceo illustrato? Lo trovi su Amazon &rarr;</a>
+        <a class="hero-link-amz" href="https://www.amazon.it/dp/B0HKR9F6R9" target="_blank" rel="noopener">Vuoi il libro illustrato (cartaceo o Kindle)? Lo trovi su Amazon &rarr;</a>
       </div>
     </div>
   </div>
@@ -595,21 +644,6 @@
 
 <main class="reading-surface" data-reading-surface data-reading-theme="carta">
   <div class="wrap">
-    <div class="reading-toolbar" role="region" aria-label="Controlli di lettura">
-      <div class="reading-toolbar__group">
-        <span class="reading-toolbar__label">Testo:</span>
-        <button type="button" class="tool-btn" data-font-dec aria-label="Riduci dimensione testo">A-</button>
-        <button type="button" class="tool-btn" data-font-reset aria-label="Ripristina dimensione testo">100%</button>
-        <button type="button" class="tool-btn" data-font-inc aria-label="Aumenta dimensione testo">A+</button>
-      </div>
-      <div class="reading-toolbar__group" role="group" aria-label="Tema di lettura">
-        <span class="reading-toolbar__label">Carta:</span>
-        <button type="button" class="tool-btn" data-theme-btn="carta" aria-pressed="true">Chiaro</button>
-        <button type="button" class="tool-btn" data-theme-btn="seppia" aria-pressed="false">Seppia</button>
-        <button type="button" class="tool-btn" data-theme-btn="notte" aria-pressed="false">Notte</button>
-      </div>
-    </div>
-
     <div class="mobile-chapter-bar">
       <label for="mobileChapterSelect">Scegli capitolo</label>
       <select id="mobileChapterSelect" class="mobile-chapter-select" data-mobile-select></select>
@@ -617,7 +651,7 @@
 
     <div class="reader-layout">
       <aside class="reader-sidebar" aria-label="Indice dei capitoli">
-        <div class="reader-sidebar__title">Indice del libro</div>
+        <div class="reader-sidebar__title">Indice dell'audiolibro</div>
         <ol class="chapter-index" data-chapter-index></ol>
       </aside>
 
@@ -626,17 +660,21 @@
         <h2 class="chapter-title" data-chapter-title>A Desert Story</h2>
 
         <div data-audio-mount></div>
-        <div data-ill-mount></div>
-        <div class="book-prose" data-chapter-body>
-          <p>Caricamento del romanzo in corso...</p>
+
+        <div class="is-hidden" data-prose-wrap>
+          <span class="sample-badge">Assaggio di lettura gratuito · Capitoli 1–4</span>
+          <div class="book-prose" data-chapter-body></div>
         </div>
 
-        <div class="end-gift-box is-hidden" data-end-box>
-          <h3>Ti è piaciuto il viaggio nel Deserto?</h3>
-          <p>
-            Se la storia di Sebastiano, Baltazar e degli animali del palazzo invisibile ti ha tenuto compagnia, puoi sostenere Sarah prendendo l'edizione cartacea illustrata su Amazon o lasciando una recensione sincera per aiutare altri ragazzi e genitori a scoprirla.
+        <div class="book-cta-box" data-book-cta>
+          <h3 data-cta-title>Preferisci leggerlo su carta o Kindle?</h3>
+          <p data-cta-desc>
+            Il romanzo completo di 294 pagine, con le 8 illustrazioni originali a colori firmate da Sarah Tagliapietra, è disponibile su Amazon in edizione cartacea ed ebook Kindle. Puoi anche sfogliare subito l'estratto illustrato gratuito.
           </p>
-          <a class="btn-gold" href="https://www.amazon.it/dp/B0HKR9F6R9" target="_blank" rel="noopener">Scopri il libro cartaceo su Amazon</a>
+          <div class="book-cta-actions">
+            <a class="btn-gold" href="https://www.amazon.it/dp/B0HKR9F6R9" target="_blank" rel="noopener">Compra il libro su Amazon</a>
+            <a class="btn-outline-link" href="../estratto/index.html">Sfoglia l'estratto illustrato</a>
+          </div>
         </div>
 
         <nav class="chapter-pager" aria-label="Navigazione tra capitoli">
@@ -646,6 +684,29 @@
       </article>
     </div>
   </div>
+
+  <!-- Floater Accessibilità fisso in basso a sinistra (1:1 da Hans Hayen) -->
+  <div class="reading-floater" data-reading-floater>
+    <div id="reading-popover" class="reading-popover is-hidden" role="region" aria-label="Opzioni di visualizzazione e accessibilità" data-reading-popover>
+      <div class="reading-popover__row">
+        <span class="reading-toolbar__label">Testo</span>
+        <div class="reading-toolbar__group">
+          <button type="button" class="tool-btn" data-font-dec aria-label="Riduci dimensione testo">A-</button>
+          <button type="button" class="tool-btn" data-font-reset aria-label="Ripristina dimensione testo">100%</button>
+          <button type="button" class="tool-btn" data-font-inc aria-label="Aumenta dimensione testo">A+</button>
+        </div>
+      </div>
+      <div class="reading-popover__row" role="group" aria-label="Tema di visualizzazione">
+        <span class="reading-toolbar__label">Carta</span>
+        <div class="reading-toolbar__group">
+          <button type="button" class="tool-btn" data-theme-btn="carta" aria-pressed="true">Chiaro</button>
+          <button type="button" class="tool-btn" data-theme-btn="seppia" aria-pressed="false">Seppia</button>
+          <button type="button" class="tool-btn" data-theme-btn="notte" aria-pressed="false">Notte</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="reading-fab" aria-expanded="false" aria-controls="reading-popover" aria-label="Opzioni di visualizzazione e accessibilità" data-reading-fab>Aa</button>
+  </div>
 </main>
 
 <footer>
@@ -654,6 +715,7 @@
     <div class="fw-sub">di Sarah Tagliapietra</div>
     <nav class="foot-links" aria-label="Link legali">
       <a href="../index.html">Home</a>
+      <a href="../estratto/index.html">Estratto</a>
       <a href="../privacy/">Privacy</a>
       <a href="../termini/">Termini e condizioni</a>
       <a href="../cookie/">Cookie</a>
@@ -675,7 +737,31 @@
     });
   }
 
-  // Reading Controls (Font size + Paper theme)
+  // Accessibility Floater (1:1 da Hans Hayen)
+  const floater = document.querySelector('[data-reading-floater]');
+  const fab = document.querySelector('[data-reading-fab]');
+  const popover = document.querySelector('[data-reading-popover]');
+  if (floater && fab && popover) {
+    const setOpen = (open) => {
+      popover.classList.toggle('is-hidden', !open);
+      fab.setAttribute('aria-expanded', String(open));
+    };
+    fab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(popover.classList.contains('is-hidden'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!popover.classList.contains('is-hidden') && !floater.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !popover.classList.contains('is-hidden')) {
+        setOpen(false);
+        fab.focus();
+      }
+    });
+  }
+
+  // Font size + Paper theme controls
   const SIZES = [0.98, 1.06, 1.125, 1.24, 1.36];
   const DEFAULT_SIZE = 2;
   const surface = document.querySelector('[data-reading-surface]');
@@ -715,7 +801,7 @@
   resetBtn?.addEventListener('click', () => { sizeIdx = DEFAULT_SIZE; applySize(); });
   themeBtns.forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeBtn; applyTheme(); }));
 
-  // Book Reader + Persistent Audiobook Player (1:1 da Hans Hayen)
+  // Persistent Audiobook Player (1:1 da Hans Hayen)
   const CHAPTER_KEY = 'ads_reader_chapter_idx';
   const SPEED_KEY = 'ads_audio_speed';
   const speeds = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
@@ -725,9 +811,10 @@
   const kickerEl = document.querySelector('[data-chapter-kicker]');
   const titleEl = document.querySelector('[data-chapter-title]');
   const audioMount = document.querySelector('[data-audio-mount]');
-  const illMount = document.querySelector('[data-ill-mount]');
+  const proseWrap = document.querySelector('[data-prose-wrap]');
   const bodyEl = document.querySelector('[data-chapter-body]');
-  const endBox = document.querySelector('[data-end-box]');
+  const ctaTitle = document.querySelector('[data-cta-title]');
+  const ctaDesc = document.querySelector('[data-cta-desc]');
   const prevBtn = document.querySelector('[data-prev-chapter]');
   const nextBtn = document.querySelector('[data-next-chapter]');
   const articleEl = document.getElementById('lettore-capitolo');
@@ -770,13 +857,12 @@
     if (!('mediaSession' in navigator)) return;
     try {
       const artSrc = new URL(getArtworkUrl(ch, track), window.location.href).href;
-      const artType = 'image/jpeg';
       const label = ch.isExtra ? ch.title : `Capitolo ${ch.number} · ${ch.title}`;
       navigator.mediaSession.metadata = new MediaMetadata({
         title: ch.audioTracks.length > 1 ? `${label} (${track.label})` : label,
         artist: 'Sarah Tagliapietra',
         album: 'A Desert Story',
-        artwork: [{ src: artSrc, sizes: '800x800', type: artType }]
+        artwork: [{ src: artSrc, sizes: '800x800', type: 'image/jpeg' }]
       });
       navigator.mediaSession.setActionHandler('previoustrack', (activeIdx > 0 || activePartIdx > 0) ? () => {
         if (activePartIdx > 0) loadTrack(activePartIdx - 1, !persistentAudio.paused);
@@ -834,13 +920,9 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && !persistentAudio.paused) {
-      uiSaveNow && uiSaveNow();
-    }
+    if (document.hidden && !persistentAudio.paused) uiSaveNow && uiSaveNow();
   });
-  window.addEventListener('pagehide', () => {
-    uiSaveNow && uiSaveNow();
-  });
+  window.addEventListener('pagehide', () => uiSaveNow && uiSaveNow());
 
   function loadTrack(partIdx, autoPlay) {
     const ch = chapters[activeIdx];
@@ -967,16 +1049,11 @@
     const tryRestore = () => {
       if (pendingRestore <= 1 || autoPlay) return;
       if (!Number.isFinite(persistentAudio.duration) || persistentAudio.duration <= 0) return;
-      if (pendingRestore >= persistentAudio.duration - 2) {
-        pendingRestore = 0;
-        return;
-      }
+      if (pendingRestore >= persistentAudio.duration - 2) { pendingRestore = 0; return; }
       try { persistentAudio.currentTime = pendingRestore; } catch {}
       cur.textContent = fmt(pendingRestore);
       seek.value = String((pendingRestore / persistentAudio.duration) * 100);
-      if (Math.abs(persistentAudio.currentTime - pendingRestore) < 2.5) {
-        pendingRestore = 0;
-      }
+      if (Math.abs(persistentAudio.currentTime - pendingRestore) < 2.5) pendingRestore = 0;
     };
 
     const sync = () => {
@@ -999,15 +1076,8 @@
 
     uiSync = sync;
     uiRestore = tryRestore;
-    uiSaveNow = () => {
-      if (pendingRestore <= 1 && persistentAudio.currentTime > 1) {
-        savePos(persistentAudio.currentTime);
-      }
-    };
-    uiClearSaved = () => {
-      pendingRestore = 0;
-      savePos(0);
-    };
+    uiSaveNow = () => { if (pendingRestore <= 1 && persistentAudio.currentTime > 1) savePos(persistentAudio.currentTime); };
+    uiClearSaved = () => { pendingRestore = 0; savePos(0); };
     uiDuration = () => {
       if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
         dur.textContent = fmt(persistentAudio.duration);
@@ -1022,10 +1092,7 @@
         seek.value = String((persistentAudio.currentTime / persistentAudio.duration) * 100);
       }
       const now = Date.now();
-      if (now - lastSavedAt >= 1000) {
-        lastSavedAt = now;
-        savePos(persistentAudio.currentTime);
-      }
+      if (now - lastSavedAt >= 1000) { lastSavedAt = now; savePos(persistentAudio.currentTime); }
     };
 
     const resolvedUrl = new URL(track.url, window.location.href).href;
@@ -1042,9 +1109,7 @@
     sync();
     updateMediaSession(ch, track);
 
-    if (autoPlay && persistentAudio.paused) {
-      persistentAudio.play().catch(() => {});
-    }
+    if (autoPlay && persistentAudio.paused) persistentAudio.play().catch(() => {});
 
     playBtn.addEventListener('click', () => {
       if (persistentAudio.paused) persistentAudio.play().catch(() => {});
@@ -1095,15 +1160,21 @@
     kickerEl.textContent = ch.isExtra ? 'Appendice' : `Capitolo ${ch.number} di 16`;
     titleEl.textContent = ch.title;
 
-    // L'illustrazione del capitolo è già mostrata in grande nel player Spotify; evitiamo doppioni
-    illMount.innerHTML = '';
-
-    bodyEl.innerHTML = ch.html;
-    endBox.classList.toggle('is-hidden', idx < 15);
+    if (ch.html) {
+      proseWrap.classList.remove('is-hidden');
+      bodyEl.innerHTML = ch.html;
+      ctaTitle.textContent = 'Ti sta piacendo la storia?';
+      ctaDesc.textContent = "L'assaggio di lettura gratuito arriva fino al Capitolo 4 (Freeze). Puoi continuare ad ascoltare tutto l'audiolibro gratis qui, oppure prendere il romanzo illustrato completo (294 pagine, 8 tavole a colori) su Amazon.";
+    } else {
+      proseWrap.classList.add('is-hidden');
+      bodyEl.innerHTML = '';
+      ctaTitle.textContent = 'Vuoi leggere questo capitolo su carta o Kindle?';
+      ctaDesc.textContent = "L'assaggio di lettura gratuito si ferma al Capitolo 4 (Freeze). Qui puoi continuare ad ascoltare tutto l'audiolibro gratis fino alla fine, oppure proseguire la lettura sul romanzo illustrato completo su Amazon.";
+    }
 
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === chapters.length - 1;
-    nextBtn.textContent = idx === chapters.length - 1 ? 'Fine del libro' : 'Capitolo successivo \u2192';
+    nextBtn.textContent = idx === chapters.length - 1 ? 'Fine audiolibro' : 'Capitolo successivo \u2192';
 
     indexEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === idx));
     if (mobileSelect) mobileSelect.value = String(idx);
@@ -1131,7 +1202,7 @@
     if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !persistentAudio.paused, 0);
   });
 
-  fetch('book-data.json')
+  fetch('book-data.json?v=4')
     .then(r => r.json())
     .then(data => {
       chapters = data.chapters || [];
@@ -1179,7 +1250,7 @@
       renderChapter(startIdx, false, false, 0);
     })
     .catch(() => {
-      bodyEl.innerHTML = '<p>Impossibile caricare i capitoli al momento. Riprova tra qualche secondo.</p>';
+      audioMount.innerHTML = '<p>Impossibile caricare l\'audiolibro al momento. Riprova tra qualche secondo.</p>';
     });
 })();
 </script>
