@@ -1202,7 +1202,7 @@
     if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !persistentAudio.paused, 0);
   });
 
-  fetch('book-data.json?v=4')
+  fetch('book-data.json?v=5')
     .then(r => r.json())
     .then(data => {
       chapters = data.chapters || [];
