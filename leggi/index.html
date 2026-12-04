@@ -14,10 +14,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Ascolta l'audiolibro gratis · A Desert Story di Sarah Tagliapietra</title>
-<meta name="description" content="Ascolta gratis l'audiolibro integrale di A Desert Story di Sarah Tagliapietra: tutti i 16 capitoli recitati online senza registrazione (8 ore e 41 minuti).">
+<meta name="description" content="Ascolta gratis l'audiolibro integrale di A Desert Story di Sarah Tagliapietra: tutti i 16 capitoli recitati online senza registrazione (8 ore e 41 minuti) e leggi l'assaggio dei primi 4 capitoli.">
 <link rel="canonical" href="https://adesertstory.com/leggi/">
 <meta property="og:type" content="book">
-<meta property="og:title" content="Audiolibro integrale gratis · A Desert Story">
+<meta property="og:title" content="Audiolibro integrale gratis · A Desert Story di Sarah Tagliapietra">
 <meta property="og:description" content="Ascolta gratis online tutti i 16 capitoli dell'audiolibro di A Desert Story di Sarah Tagliapietra, senza registrazione.">
 <meta property="og:image" content="https://adesertstory.com/img/og.jpg?v=2">
 <meta property="og:url" content="https://adesertstory.com/leggi/">
@@ -172,7 +172,7 @@
 
   /* ---------- Reading / Listening Surface & Themes ---------- */
   .reading-surface{
-    padding:32px 20px 88px;
+    padding:32px 20px calc(108px + env(safe-area-inset-bottom));
     background:var(--paper);
     color:var(--bordeaux-ink);
     font-size:var(--reader-size);
@@ -184,6 +184,9 @@
     --surface-btn-bg:#F3EAD4;
     --surface-btn-active:var(--bordeaux-deep);
     --surface-btn-active-ink:#FFF7E4;
+  }
+  @media (min-width:640px){
+    .reading-surface{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
   }
   .reading-surface[data-reading-theme="seppia"]{
     background:var(--sepia-bg);
@@ -216,6 +219,15 @@
     flex-direction:column;
     align-items:flex-start;
     gap:.6rem;
+    transition:bottom .24s cubic-bezier(.22,1,.36,1);
+  }
+  .reading-surface.is-dock-visible .reading-floater{
+    bottom:calc(104px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:640px){
+    .reading-surface.is-dock-visible .reading-floater{
+      bottom:calc(84px + env(safe-area-inset-bottom));
+    }
   }
   .reading-fab{
     width:46px;height:46px;border-radius:50%;
@@ -237,7 +249,7 @@
     color:var(--bordeaux-ink);
   }
   .reading-popover{
-    width:min(286px, calc(100vw - 32px));
+    width:min(292px, calc(100vw - 32px));
     padding:.95rem 1rem;
     background:var(--surface-card);
     color:inherit;
@@ -253,6 +265,10 @@
   }
   .reading-popover__row{
     display:flex;flex-direction:column;gap:.4rem;
+  }
+  .reading-popover__hint{
+    font-family:var(--f-ui);font-size:.74rem;line-height:1.4;
+    color:var(--surface-muted);
   }
   .reading-toolbar__label{
     font-family:var(--f-ui);font-size:.72rem;font-weight:700;
@@ -359,7 +375,7 @@
     line-height:1.15;margin:0 0 22px;color:var(--surface-accent);font-weight:700;
   }
 
-  /* ---------- Audiobook Player (Spotify Now Playing style, da Hans Hayen) ---------- */
+  /* ---------- Top Audiobook Player (Spotify Now Playing, da Hans Hayen) ---------- */
   .audio-player{
     border-radius:14px;
     padding:1.5rem 1.25rem 1.4rem;
@@ -507,7 +523,106 @@
     background:rgba(201,162,75,.14);border-color:rgba(201,162,75,.38);color:var(--gold-light);
   }
 
-  /* ---------- Book Prose (assaggio gratuito Capp. 1-4) ---------- */
+  /* ---------- Sticky Bottom Audio Dock (1:1 da Hans Hayen, senza copertina) ---------- */
+  .sticky-audio-dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:92;
+    background:rgba(250,245,232,.96);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--surface-border);
+    box-shadow:0 -6px 24px rgba(42,26,18,.12);
+    color:var(--bordeaux-ink);
+    padding-bottom:env(safe-area-inset-bottom);
+    transform:translateY(108%);
+    opacity:0;
+    pointer-events:none;
+    transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease;
+  }
+  .sticky-audio-dock.is-visible{
+    transform:translateY(0);opacity:1;pointer-events:auto;
+  }
+  .sticky-audio-dock:empty{display:none;}
+  .reading-surface[data-reading-theme="seppia"] .sticky-audio-dock{
+    background:rgba(239,227,198,.97);
+    border-top-color:rgba(116,84,38,.36);
+    color:var(--sepia-ink);
+  }
+  .reading-surface[data-reading-theme="notte"] .sticky-audio-dock{
+    background:rgba(20,24,31,.97);
+    border-top-color:rgba(201,162,75,.36);
+    box-shadow:0 -8px 28px rgba(0,0,0,.5);
+    color:var(--night-ink);
+  }
+  .sticky-bar{
+    width:100%;max-width:1120px;margin:0 auto;
+    padding:0 .85rem .5rem;
+  }
+  .sticky-bar__seek-wrap{
+    display:flex;align-items:center;width:100%;
+    padding-top:.35rem;margin-bottom:.25rem;
+  }
+  .sticky-bar__seek{
+    width:100%;height:5px;accent-color:var(--bordeaux);cursor:pointer;margin:0;
+  }
+  .reading-surface[data-reading-theme="notte"] .sticky-bar__seek{accent-color:var(--gold);}
+  .sticky-bar__row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:'info time' 'transport speed';
+    align-items:center;gap:.25rem .65rem;
+  }
+  .sticky-bar__info{
+    grid-area:info;min-width:0;display:flex;align-items:center;gap:.45rem;
+  }
+  .sticky-bar__label{
+    font-family:var(--f-ui);font-size:.86rem;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;
+  }
+  .sticky-bar__time{
+    grid-area:time;font-family:var(--f-ui);font-size:.8rem;
+    font-variant-numeric:tabular-nums;color:var(--surface-muted);white-space:nowrap;
+  }
+  .sticky-bar__transport{
+    grid-area:transport;display:flex;align-items:center;justify-content:flex-start;gap:.3rem;
+  }
+  .sticky-bar__speed-wrap{
+    grid-area:speed;display:flex;justify-content:flex-end;
+  }
+  .sticky-bar__play{
+    width:40px;height:40px;border-radius:50%;flex-shrink:0;
+    border:1px solid var(--bordeaux-deep);
+    background:var(--bordeaux-deep);color:#FFF7E4;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:transform .14s ease,background-color .18s ease;
+  }
+  .sticky-bar__play:hover{background:var(--bordeaux);transform:scale(1.04);}
+  .reading-surface[data-reading-theme="notte"] .sticky-bar__play{
+    background:var(--gold);border-color:var(--gold);color:var(--bordeaux-ink);
+  }
+  .sticky-bar__icon-btn{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid transparent;background:transparent;color:inherit;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;padding:0;transition:background-color .14s ease,color .14s ease;
+  }
+  .sticky-bar__icon-btn:hover:not(:disabled){
+    background:rgba(138,109,47,.14);color:var(--gold-bronze);
+  }
+  .reading-surface[data-reading-theme="notte"] .sticky-bar__icon-btn:hover:not(:disabled){
+    background:rgba(201,162,75,.16);color:var(--gold-light);
+  }
+  .sticky-bar__icon-btn:disabled{opacity:.3;cursor:not-allowed;}
+  @media (min-width:640px){
+    .sticky-bar{padding:0 1.25rem .55rem;}
+    .sticky-bar__row{
+      grid-template-columns:minmax(0,1fr) auto auto auto;
+      grid-template-areas:'info transport time speed';
+      gap:0 1rem;
+    }
+    .sticky-bar__label{font-size:.94rem;}
+    .sticky-bar__transport{justify-content:center;gap:.45rem;}
+  }
+
+  /* ---------- Book Prose (assaggio gratuito Capp. 1-4 + Segui testo) ---------- */
   .sample-badge{
     display:inline-block;
     font-family:var(--f-ui);font-size:.74rem;font-weight:700;
@@ -524,7 +639,22 @@
     line-height:1.78;
     margin-bottom:26px;
   }
-  .book-prose p{margin:0 0 1.15em;}
+  .book-prose p{
+    margin:0 0 1.15em;
+    border-radius:6px;
+    transition:background-color .18s ease,border-color .18s ease;
+    cursor:pointer;
+  }
+  .book-prose p:hover{
+    background:rgba(201,162,75,.09);
+  }
+  [data-bookmarks-on] .book-prose p[data-bookmarked="true"]{
+    position:relative;
+    padding:.45rem .65rem .45rem .9rem;
+    margin-left:-.9rem;
+    border-left:3px solid var(--gold);
+    background:rgba(201,162,75,.16);
+  }
   .book-prose .book-subhead{
     font-family:var(--f-head);font-size:1.45em;font-weight:700;
     color:var(--surface-accent);margin:1.7em 0 .7em;
@@ -585,7 +715,8 @@
   /* ---------- Footer ---------- */
   footer{
     background:var(--bordeaux-ink);color:var(--cream);
-    padding:42px 20px;text-align:center;
+    padding:42px 20px calc(108px + env(safe-area-inset-bottom));
+    text-align:center;
     border-top:1px solid rgba(201,162,75,.28);
   }
   .foot-inner{max-width:var(--maxw);margin:0 auto;}
@@ -685,9 +816,9 @@
     </div>
   </div>
 
-  <!-- Floater Accessibilità fisso in basso a sinistra (1:1 da Hans Hayen) -->
+  <!-- Floater Accessibilità fisso in basso a sinistra (1:1 da Hans Hayen, con Segui testo) -->
   <div class="reading-floater" data-reading-floater>
-    <div id="reading-popover" class="reading-popover is-hidden" role="region" aria-label="Opzioni di visualizzazione e accessibilità" data-reading-popover>
+    <div id="reading-popover" class="reading-popover is-hidden" role="region" aria-label="Opzioni di lettura e accessibilità" data-reading-popover>
       <div class="reading-popover__row">
         <span class="reading-toolbar__label">Testo</span>
         <div class="reading-toolbar__group">
@@ -696,7 +827,7 @@
           <button type="button" class="tool-btn" data-font-inc aria-label="Aumenta dimensione testo">A+</button>
         </div>
       </div>
-      <div class="reading-popover__row" role="group" aria-label="Tema di visualizzazione">
+      <div class="reading-popover__row" role="group" aria-label="Tema di lettura">
         <span class="reading-toolbar__label">Carta</span>
         <div class="reading-toolbar__group">
           <button type="button" class="tool-btn" data-theme-btn="carta" aria-pressed="true">Chiaro</button>
@@ -704,9 +835,22 @@
           <button type="button" class="tool-btn" data-theme-btn="notte" aria-pressed="false">Notte</button>
         </div>
       </div>
+      <div class="reading-popover__row" role="group" aria-label="Segui testo">
+        <span class="reading-toolbar__label">Segui testo</span>
+        <div class="reading-toolbar__group">
+          <button type="button" class="tool-btn" data-bookmark-toggle aria-pressed="true">Attivo</button>
+          <button type="button" class="tool-btn is-hidden" data-bookmark-jump>Vai al punto</button>
+        </div>
+        <span class="reading-popover__hint" data-bookmark-hint>
+          Segue automaticamente la voce nei Capp. 1–4. Tocca qualsiasi paragrafo per far partire l'audio da lì.
+        </span>
+      </div>
     </div>
-    <button type="button" class="reading-fab" aria-expanded="false" aria-controls="reading-popover" aria-label="Opzioni di visualizzazione e accessibilità" data-reading-fab>Aa</button>
+    <button type="button" class="reading-fab" aria-expanded="false" aria-controls="reading-popover" aria-label="Opzioni di lettura e accessibilità" data-reading-fab>Aa</button>
   </div>
+
+  <!-- Sticky Bottom Compact Audio Dock (appare solo allo scroll, 1:1 da Hans Hayen) -->
+  <div class="sticky-audio-dock" data-active-audio-dock></div>
 </main>
 
 <footer>
@@ -761,12 +905,14 @@
     });
   }
 
-  // Font size + Paper theme controls
+  // Font size + Paper theme + Segui testo controls
   const SIZES = [0.98, 1.06, 1.125, 1.24, 1.36];
   const DEFAULT_SIZE = 2;
+  const FOLLOW_KEY = 'ads_follow_text_enabled';
   const surface = document.querySelector('[data-reading-surface]');
   let sizeIdx = DEFAULT_SIZE;
   let theme = 'carta';
+  let followEnabled = true;
 
   try {
     const rawS = localStorage.getItem('ads_reader_size');
@@ -776,12 +922,16 @@
     }
     const savedT = localStorage.getItem('ads_reader_theme');
     if (savedT === 'carta' || savedT === 'seppia' || savedT === 'notte') theme = savedT;
+    followEnabled = localStorage.getItem(FOLLOW_KEY) !== '0';
   } catch {}
 
   const decBtn = document.querySelector('[data-font-dec]');
   const resetBtn = document.querySelector('[data-font-reset]');
   const incBtn = document.querySelector('[data-font-inc]');
   const themeBtns = document.querySelectorAll('[data-theme-btn]');
+  const bmToggleBtn = document.querySelector('[data-bookmark-toggle]');
+  const bmJumpBtn = document.querySelector('[data-bookmark-jump]');
+  const bmHint = document.querySelector('[data-bookmark-hint]');
 
   function applySize() {
     surface.style.setProperty('--reader-size', SIZES[sizeIdx] + 'rem');
@@ -793,15 +943,53 @@
     themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === theme)));
     try { localStorage.setItem('ads_reader_theme', theme); } catch {}
   }
+
+  let lastHighlightedPara = null;
+  let userScrollUntil = 0;
+  const markUserScroll = () => { userScrollUntil = Date.now() + 4500; };
+  window.addEventListener('wheel', markUserScroll, { passive: true });
+  window.addEventListener('touchmove', markUserScroll, { passive: true });
+
+  function clearHighlights() {
+    surface.querySelectorAll('.book-prose p[data-bookmarked]').forEach(p => p.removeAttribute('data-bookmarked'));
+    lastHighlightedPara = null;
+    if (bmJumpBtn) bmJumpBtn.classList.add('is-hidden');
+  }
+  function syncFollowUi() {
+    surface.toggleAttribute('data-bookmarks-on', followEnabled);
+    if (bmToggleBtn) {
+      bmToggleBtn.setAttribute('aria-pressed', String(followEnabled));
+      bmToggleBtn.textContent = followEnabled ? 'Attivo' : 'Spento';
+    }
+    if (bmHint) bmHint.classList.toggle('is-hidden', !followEnabled);
+    if (!followEnabled) clearHighlights();
+  }
+
   applySize();
   applyTheme();
+  syncFollowUi();
 
   decBtn?.addEventListener('click', () => { if (sizeIdx > 0) { sizeIdx--; applySize(); } });
   incBtn?.addEventListener('click', () => { if (sizeIdx < SIZES.length - 1) { sizeIdx++; applySize(); } });
   resetBtn?.addEventListener('click', () => { sizeIdx = DEFAULT_SIZE; applySize(); });
   themeBtns.forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeBtn; applyTheme(); }));
+  bmToggleBtn?.addEventListener('click', () => {
+    followEnabled = !followEnabled;
+    try { localStorage.setItem(FOLLOW_KEY, followEnabled ? '1' : '0'); } catch {}
+    syncFollowUi();
+  });
+  bmJumpBtn?.addEventListener('click', () => {
+    const marked = surface.querySelector('.book-prose p[data-bookmarked="true"]');
+    if (marked) {
+      marked.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (popover && fab) {
+        popover.classList.add('is-hidden');
+        fab.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
 
-  // Persistent Audiobook Player (1:1 da Hans Hayen)
+  // Persistent Audiobook Player + Sticky Bottom Dock (1:1 da Hans Hayen, zero download button)
   const CHAPTER_KEY = 'ads_reader_chapter_idx';
   const SPEED_KEY = 'ads_audio_speed';
   const speeds = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
@@ -811,6 +999,7 @@
   const kickerEl = document.querySelector('[data-chapter-kicker]');
   const titleEl = document.querySelector('[data-chapter-title]');
   const audioMount = document.querySelector('[data-audio-mount]');
+  const audioDockWrap = document.querySelector('[data-active-audio-dock]');
   const proseWrap = document.querySelector('[data-prose-wrap]');
   const bodyEl = document.querySelector('[data-chapter-body]');
   const ctaTitle = document.querySelector('[data-cta-title]');
@@ -822,6 +1011,8 @@
   let chapters = [];
   let activeIdx = 0;
   let activePartIdx = 0;
+  let dockObserver = null;
+  let pendingParaSeek = null;
   let currentSpeed = 1;
   try {
     const savedSpd = Number(localStorage.getItem(SPEED_KEY) || 1);
@@ -847,10 +1038,95 @@
     return `${m}:${String(s).padStart(2,'0')}`;
   }
 
+  function highlightByProgress(currentTime, duration, playing) {
+    if (!followEnabled || !Number.isFinite(duration) || duration <= 0) return;
+    const paras = Array.from(bodyEl.querySelectorAll('p'));
+    if (paras.length === 0) return;
+
+    const titleOffset = duration > 45 ? 3.2 : 1.0;
+    const bodyDuration = Math.max(1, duration - titleOffset - 0.8);
+    const effectiveTime = Math.max(0, currentTime - titleOffset);
+
+    const weights = paras.map(p => Math.max(12, (p.textContent.trim().length || 0) + 28));
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    const targetWeight = Math.min(totalWeight, (effectiveTime / bodyDuration) * totalWeight);
+
+    let acc = 0;
+    let targetIdx = paras.length - 1;
+    for (let i = 0; i < weights.length; i++) {
+      acc += weights[i];
+      if (targetWeight <= acc) { targetIdx = i; break; }
+    }
+    const targetPara = paras[targetIdx];
+    if (!targetPara) return;
+
+    if (lastHighlightedPara !== targetPara) {
+      clearHighlights();
+      targetPara.setAttribute('data-bookmarked', 'true');
+      lastHighlightedPara = targetPara;
+      if (bmJumpBtn) bmJumpBtn.classList.remove('is-hidden');
+
+      if (playing && Date.now() > userScrollUntil) {
+        const rect = targetPara.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        if (rect.top < vh * 0.14 || rect.bottom > vh - 125) {
+          targetPara.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+  }
+
+  function applyParaSeek(ratio, isFirst) {
+    if (!persistentAudio.src) return;
+    if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
+      pendingParaSeek = null;
+      const dur = persistentAudio.duration;
+      const titleOffset = dur > 45 ? 3.2 : 1.0;
+      const bodyDuration = Math.max(1, dur - titleOffset - 0.8);
+      const targetTime = isFirst
+        ? Math.min(dur - 0.5, titleOffset)
+        : Math.min(dur - 0.5, titleOffset + ratio * bodyDuration);
+      persistentAudio.currentTime = Math.max(0, targetTime);
+      uiTime && uiTime();
+      uiSaveNow && uiSaveNow();
+      highlightByProgress(persistentAudio.currentTime, dur, true);
+      persistentAudio.play().catch(() => {});
+    } else {
+      pendingParaSeek = { ratio, isFirst };
+      persistentAudio.load();
+    }
+  }
+
+  // Click su un paragrafo dei Capp. 1-4 -> sposta l'audio esattamente lì e avvia la lettura
+  bodyEl.addEventListener('click', (event) => {
+    const para = event.target.closest('p');
+    if (!para || !bodyEl.contains(para)) return;
+    const sel = window.getSelection && window.getSelection().toString().trim();
+    if (sel) return;
+
+    const paras = Array.from(bodyEl.querySelectorAll('p'));
+    const idx = paras.indexOf(para);
+    if (idx < 0) return;
+
+    const weights = paras.map(p => Math.max(12, (p.textContent.trim().length || 0) + 28));
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    let startWeight = 0;
+    for (let i = 0; i < idx; i++) startWeight += weights[i];
+    const ratio = totalWeight > 0 ? startWeight / totalWeight : 0;
+
+    if (followEnabled) {
+      clearHighlights();
+      para.setAttribute('data-bookmarked', 'true');
+      lastHighlightedPara = para;
+      if (bmJumpBtn) bmJumpBtn.classList.remove('is-hidden');
+    }
+    applyParaSeek(ratio, idx === 0);
+  });
+
   function getArtworkUrl(ch, track) {
     if (track && track.coverUrl) return track.coverUrl;
     if (ch && ch.coverUrl) return ch.coverUrl;
-    return '../img/capitoli/cap_01.jpg';
+    return '../img/capitoli/cap_01.jpg?v=2';
   }
 
   function updateMediaSession(ch, track) {
@@ -865,11 +1141,11 @@
         artwork: [{ src: artSrc, sizes: '800x800', type: 'image/jpeg' }]
       });
       navigator.mediaSession.setActionHandler('previoustrack', (activeIdx > 0 || activePartIdx > 0) ? () => {
-        if (activePartIdx > 0) loadTrack(activePartIdx - 1, !persistentAudio.paused);
+        if (activePartIdx > 0) mountAudioPlayers(activePartIdx - 1, !persistentAudio.paused);
         else renderChapter(activeIdx - 1, false, !persistentAudio.paused, 0);
       } : null);
       navigator.mediaSession.setActionHandler('nexttrack', (activeIdx < chapters.length - 1 || activePartIdx < ch.audioTracks.length - 1) ? () => {
-        if (activePartIdx < ch.audioTracks.length - 1) loadTrack(activePartIdx + 1, !persistentAudio.paused);
+        if (activePartIdx < ch.audioTracks.length - 1) mountAudioPlayers(activePartIdx + 1, !persistentAudio.paused);
         else renderChapter(activeIdx + 1, false, !persistentAudio.paused, 0);
       } : null);
       navigator.mediaSession.setActionHandler('seekbackward', (details) => {
@@ -888,12 +1164,32 @@
     } catch {}
   }
 
-  persistentAudio.addEventListener('loadedmetadata', () => uiDuration && uiDuration());
-  persistentAudio.addEventListener('durationchange', () => uiDuration && uiDuration());
+  persistentAudio.addEventListener('loadedmetadata', () => {
+    uiDuration && uiDuration();
+    if (pendingParaSeek) {
+      const { ratio, isFirst } = pendingParaSeek;
+      applyParaSeek(ratio, isFirst);
+    } else {
+      highlightByProgress(persistentAudio.currentTime || 0, persistentAudio.duration || 0, !persistentAudio.paused);
+    }
+  });
+  persistentAudio.addEventListener('durationchange', () => {
+    uiDuration && uiDuration();
+    highlightByProgress(persistentAudio.currentTime || 0, persistentAudio.duration || 0, !persistentAudio.paused);
+  });
   persistentAudio.addEventListener('canplay', () => uiRestore && uiRestore());
-  persistentAudio.addEventListener('playing', () => uiRestore && uiRestore());
-  persistentAudio.addEventListener('timeupdate', () => uiTime && uiTime());
-  persistentAudio.addEventListener('seeked', () => uiSaveNow && uiSaveNow());
+  persistentAudio.addEventListener('playing', () => {
+    uiRestore && uiRestore();
+    highlightByProgress(persistentAudio.currentTime || 0, persistentAudio.duration || 0, true);
+  });
+  persistentAudio.addEventListener('timeupdate', () => {
+    uiTime && uiTime();
+    highlightByProgress(persistentAudio.currentTime || 0, persistentAudio.duration || 0, !persistentAudio.paused);
+  });
+  persistentAudio.addEventListener('seeked', () => {
+    uiSaveNow && uiSaveNow();
+    highlightByProgress(persistentAudio.currentTime || 0, persistentAudio.duration || 0, !persistentAudio.paused);
+  });
   persistentAudio.addEventListener('play', () => uiSync && uiSync());
   persistentAudio.addEventListener('pause', () => uiSync && uiSync());
   persistentAudio.addEventListener('ended', () => {
@@ -904,7 +1200,7 @@
       persistentAudio.src = nextTrack.url;
       persistentAudio.playbackRate = currentSpeed;
       persistentAudio.play().catch(() => {});
-      loadTrack(activePartIdx + 1, true);
+      mountAudioPlayers(activePartIdx + 1, true);
     } else if (activeIdx < chapters.length - 1) {
       const nextCh = chapters[activeIdx + 1];
       const nextTrack = nextCh.audioTracks && nextCh.audioTracks[0];
@@ -924,16 +1220,26 @@
   });
   window.addEventListener('pagehide', () => uiSaveNow && uiSaveNow());
 
-  function loadTrack(partIdx, autoPlay) {
+  function mountAudioPlayers(partIdx, autoPlay) {
     const ch = chapters[activeIdx];
     if (!ch || !ch.audioTracks || !ch.audioTracks[partIdx]) return;
     activePartIdx = partIdx;
     const track = ch.audioTracks[partIdx];
 
+    if (dockObserver) { dockObserver.disconnect(); dockObserver = null; }
+    audioMount.innerHTML = '';
+    audioDockWrap.innerHTML = '';
+    audioDockWrap.classList.remove('is-visible');
+    surface.classList.remove('is-dock-visible');
+
     const isFirst = activeIdx === 0 && activePartIdx === 0;
     const isLast = activeIdx === chapters.length - 1 && activePartIdx === ch.audioTracks.length - 1;
     const artworkSrc = getArtworkUrl(ch, track);
     const chapterLabel = ch.isExtra ? ch.title : `Capitolo ${ch.number} · ${ch.title}`;
+    const shortLabel = ch.isExtra
+      ? ch.title
+      : (ch.audioTracks.length > 1 ? `Cap. ${ch.number} · ${ch.title} (${partIdx === 0 ? 'P1' : 'P2'})` : `Cap. ${ch.number} · ${ch.title}`);
+    const speedOpts = speeds.map(s => `<option value="${s}" ${s === currentSpeed ? 'selected' : ''}>${s}x</option>`).join('');
 
     let partsHtml = '';
     if (ch.audioTracks.length > 1) {
@@ -942,85 +1248,133 @@
       ).join('')}</div>`;
     }
 
-    audioMount.innerHTML = '';
-    const player = document.createElement('div');
-    player.className = 'audio-player audio-player--spotify';
-    player.innerHTML = `
-      <div class="audio-player__artwork-wrap">
-        <img src="${artworkSrc}" alt="${chapterLabel}" class="audio-player__artwork" width="300" height="300" loading="lazy" />
-      </div>
-      <div class="audio-player__header">
-        <span class="audio-player__label">${chapterLabel}</span>
-        <div class="audio-player__tools">
-          <select class="audio-player__speed-select" data-speed aria-label="Cambia velocità">
-            ${speeds.map(s => `<option value="${s}" ${s === currentSpeed ? 'selected' : ''}>${s}x</option>`).join('')}
-          </select>
+    // 1) Player superiore con copertina
+    const topWrap = document.createElement('div');
+    topWrap.innerHTML = `
+      <div class="audio-player audio-player--spotify">
+        <div class="audio-player__artwork-wrap">
+          <img src="${artworkSrc}" alt="${chapterLabel}" class="audio-player__artwork" width="300" height="300" loading="lazy" />
         </div>
-      </div>
-      ${partsHtml}
-      <div class="audio-player__timeline">
-        <input type="range" class="audio-player__range" min="0" max="100" value="0" step="0.1" aria-label="Posizione nella traccia audio" />
-        <div class="audio-player__times">
-          <span data-cur>0:00</span>
-          <span data-dur>${track.duration}</span>
+        <div class="audio-player__header">
+          <span class="audio-player__label">${chapterLabel}</span>
+          <div class="audio-player__tools">
+            <select class="audio-player__speed-select" data-speed aria-label="Cambia velocità">${speedOpts}</select>
+          </div>
         </div>
-      </div>
-      <div class="audio-player__transport">
-        <button type="button" class="audio-player__icon-btn audio-player__icon-btn--track" data-ch-prev ${isFirst ? 'disabled' : ''} aria-label="Capitolo precedente">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <rect x="3" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
-            <path d="M14.5 4.2L6.8 9L14.5 13.8V4.2Z" fill="currentColor" />
-          </svg>
-        </button>
-        <button type="button" class="audio-player__icon-btn" data-jump="-15" aria-label="Indietro 15 secondi">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path d="M8.4 7.7A9.5 9.5 0 1 1 5.1 16.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-            <path d="M8.8 4.6L7.9 8.2L11.5 8.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
-          </svg>
-        </button>
-        <button type="button" class="audio-player__btn" aria-label="Riproduci">
-          <svg data-play width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="M6 3.8L16.5 10L6 16.2V3.8Z" />
-          </svg>
-          <svg data-pause class="is-hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <rect x="4.5" y="3.8" width="3.8" height="12.4" rx="1" />
-            <rect x="11.7" y="3.8" width="3.8" height="12.4" rx="1" />
-          </svg>
-        </button>
-        <button type="button" class="audio-player__icon-btn" data-jump="15" aria-label="Avanti 15 secondi">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path d="M19.6 7.7A9.5 9.5 0 1 0 22.9 16.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-            <path d="M19.2 4.6L20.1 8.2L16.5 8.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
-          </svg>
-        </button>
-        <button type="button" class="audio-player__icon-btn audio-player__icon-btn--track" data-ch-next ${isLast ? 'disabled' : ''} aria-label="Capitolo successivo">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M3.5 4.2L11.2 9L3.5 13.8V4.2Z" fill="currentColor" />
-            <rect x="13" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
-          </svg>
-        </button>
+        ${partsHtml}
+        <div class="audio-player__timeline">
+          <input type="range" class="audio-player__range" data-seek min="0" max="100" value="0" step="0.1" aria-label="Posizione nella traccia audio" />
+          <div class="audio-player__times">
+            <span data-cur>0:00</span>
+            <span data-dur>${track.duration}</span>
+          </div>
+        </div>
+        <div class="audio-player__transport">
+          <button type="button" class="audio-player__icon-btn audio-player__icon-btn--track" data-ch-prev ${isFirst ? 'disabled' : ''} aria-label="Capitolo precedente">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
+              <path d="M14.5 4.2L6.8 9L14.5 13.8V4.2Z" fill="currentColor" />
+            </svg>
+          </button>
+          <button type="button" class="audio-player__icon-btn" data-jump="-15" aria-label="Indietro 15 secondi">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M8.4 7.7A9.5 9.5 0 1 1 5.1 16.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              <path d="M8.8 4.6L7.9 8.2L11.5 8.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
+            </svg>
+          </button>
+          <button type="button" class="audio-player__btn" data-play-btn aria-label="Riproduci">
+            <svg data-play width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8L16.5 10L6 16.2V3.8Z" /></svg>
+            <svg data-pause class="is-hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4.5" y="3.8" width="3.8" height="12.4" rx="1" /><rect x="11.7" y="3.8" width="3.8" height="12.4" rx="1" /></svg>
+          </button>
+          <button type="button" class="audio-player__icon-btn" data-jump="15" aria-label="Avanti 15 secondi">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M19.6 7.7A9.5 9.5 0 1 0 22.9 16.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              <path d="M19.2 4.6L20.1 8.2L16.5 8.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
+            </svg>
+          </button>
+          <button type="button" class="audio-player__icon-btn audio-player__icon-btn--track" data-ch-next ${isLast ? 'disabled' : ''} aria-label="Capitolo successivo">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 4.2L11.2 9L3.5 13.8V4.2Z" fill="currentColor" />
+              <rect x="13" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
       </div>
     `;
 
-    audioMount.appendChild(player);
+    // 2) Sticky bar inferiore compatta (senza copertina, appare solo allo scroll)
+    const dockBar = document.createElement('div');
+    dockBar.className = 'sticky-bar';
+    dockBar.innerHTML = `
+      <div class="sticky-bar__seek-wrap">
+        <input type="range" class="sticky-bar__seek" data-seek min="0" max="100" value="0" step="0.1" aria-label="Posizione nella traccia audio" />
+      </div>
+      <div class="sticky-bar__row">
+        <div class="sticky-bar__info">
+          <span class="sticky-bar__label">${shortLabel}</span>
+        </div>
+        <div class="sticky-bar__time">
+          <span data-cur>0:00</span> / <span data-dur>${track.duration}</span>
+        </div>
+        <div class="sticky-bar__transport">
+          <button type="button" class="sticky-bar__icon-btn" data-ch-prev ${isFirst ? 'disabled' : ''} aria-label="Capitolo precedente">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="3" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
+              <path d="M14.5 4.2L6.8 9L14.5 13.8V4.2Z" fill="currentColor" />
+            </svg>
+          </button>
+          <button type="button" class="sticky-bar__icon-btn" data-jump="-15" aria-label="Indietro 15 secondi">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M8.4 7.7A9.5 9.5 0 1 1 5.1 16.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M8.8 4.6L7.9 8.2L11.5 8.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
+            </svg>
+          </button>
+          <button type="button" class="sticky-bar__play" data-play-btn aria-label="Riproduci">
+            <svg data-play width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8L16.5 10L6 16.2V3.8Z" /></svg>
+            <svg data-pause class="is-hidden" width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4.5" y="3.8" width="3.8" height="12.4" rx="1" /><rect x="11.7" y="3.8" width="3.8" height="12.4" rx="1" /></svg>
+          </button>
+          <button type="button" class="sticky-bar__icon-btn" data-jump="15" aria-label="Avanti 15 secondi">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M19.6 7.7A9.5 9.5 0 1 0 22.9 16.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M19.2 4.6L20.1 8.2L16.5 8.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="14" y="17.2" text-anchor="middle" fill="currentColor" font-family="Mulish, sans-serif" font-size="8.2" font-weight="700">15</text>
+            </svg>
+          </button>
+          <button type="button" class="sticky-bar__icon-btn" data-ch-next ${isLast ? 'disabled' : ''} aria-label="Capitolo successivo">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 4.2L11.2 9L3.5 13.8V4.2Z" fill="currentColor" />
+              <rect x="13" y="3.5" width="2" height="11" rx="0.8" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+        <div class="sticky-bar__speed-wrap">
+          <select class="audio-player__speed-select" data-speed aria-label="Cambia velocità">${speedOpts}</select>
+        </div>
+      </div>
+    `;
 
-    const playBtn = player.querySelector('.audio-player__btn');
-    const iconPlay = player.querySelector('[data-play]');
-    const iconPause = player.querySelector('[data-pause]');
-    const seek = player.querySelector('.audio-player__range');
-    const cur = player.querySelector('[data-cur]');
-    const dur = player.querySelector('[data-dur]');
-    const speedSelect = player.querySelector('[data-speed]');
-    const jumpBtns = player.querySelectorAll('[data-jump]');
-    const chPrevBtn = player.querySelector('[data-ch-prev]');
-    const chNextBtn = player.querySelector('[data-ch-next]');
+    audioMount.appendChild(topWrap);
+    audioDockWrap.appendChild(dockBar);
 
-    player.querySelectorAll('[data-part]').forEach(btn => {
+    const roots = [topWrap, dockBar];
+    const playBtns = roots.flatMap(r => Array.from(r.querySelectorAll('[data-play-btn]')));
+    const iconPlays = roots.flatMap(r => Array.from(r.querySelectorAll('[data-play]')));
+    const iconPauses = roots.flatMap(r => Array.from(r.querySelectorAll('[data-pause]')));
+    const seeks = roots.flatMap(r => Array.from(r.querySelectorAll('[data-seek]')));
+    const curs = roots.flatMap(r => Array.from(r.querySelectorAll('[data-cur]')));
+    const durs = roots.flatMap(r => Array.from(r.querySelectorAll('[data-dur]')));
+    const speedSelects = roots.flatMap(r => Array.from(r.querySelectorAll('[data-speed]')));
+    const jumpBtns = roots.flatMap(r => Array.from(r.querySelectorAll('[data-jump]')));
+    const chPrevBtns = roots.flatMap(r => Array.from(r.querySelectorAll('[data-ch-prev]')));
+    const chNextBtns = roots.flatMap(r => Array.from(r.querySelectorAll('[data-ch-next]')));
+
+    topWrap.querySelectorAll('[data-part]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextP = Number(btn.dataset.part);
-        if (nextP !== activePartIdx) loadTrack(nextP, !persistentAudio.paused);
+        if (nextP !== activePartIdx) mountAudioPlayers(nextP, !persistentAudio.paused);
       });
     });
 
@@ -1029,12 +1383,16 @@
     let lastSavedAt = 0;
     let pendingRestore = 0;
 
+    const setCurText = (t) => curs.forEach(el => { el.textContent = t; });
+    const setDurText = (t) => durs.forEach(el => { el.textContent = t; });
+    const setSeekVal = (v) => seeks.forEach(el => { el.value = v; });
+
     if (!autoPlay) {
       try {
         const saved = Number(localStorage.getItem(posKey) || 0);
         if (Number.isFinite(saved) && saved > 1) {
           pendingRestore = saved;
-          cur.textContent = fmt(pendingRestore);
+          setCurText(fmt(pendingRestore));
         }
       } catch {}
     }
@@ -1051,24 +1409,25 @@
       if (!Number.isFinite(persistentAudio.duration) || persistentAudio.duration <= 0) return;
       if (pendingRestore >= persistentAudio.duration - 2) { pendingRestore = 0; return; }
       try { persistentAudio.currentTime = pendingRestore; } catch {}
-      cur.textContent = fmt(pendingRestore);
-      seek.value = String((pendingRestore / persistentAudio.duration) * 100);
+      setCurText(fmt(pendingRestore));
+      setSeekVal(String((pendingRestore / persistentAudio.duration) * 100));
       if (Math.abs(persistentAudio.currentTime - pendingRestore) < 2.5) pendingRestore = 0;
     };
 
     const sync = () => {
       const playing = !persistentAudio.paused;
-      iconPlay.classList.toggle('is-hidden', playing);
-      iconPause.classList.toggle('is-hidden', !playing);
-      playBtn.setAttribute('aria-label', playing ? 'Metti in pausa' : 'Riproduci');
+      iconPlays.forEach(el => el.classList.toggle('is-hidden', playing));
+      iconPauses.forEach(el => el.classList.toggle('is-hidden', !playing));
+      playBtns.forEach(btn => btn.setAttribute('aria-label', playing ? 'Metti in pausa' : 'Riproduci'));
       if (!playing && pendingRestore <= 1) savePos(persistentAudio.currentTime);
     };
 
-    const applySeek = () => {
+    const applySeek = (sourceSeek) => {
       if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
         pendingRestore = 0;
-        const target = (Number(seek.value) / 100) * persistentAudio.duration;
-        cur.textContent = fmt(target);
+        const target = (Number(sourceSeek.value) / 100) * persistentAudio.duration;
+        setCurText(fmt(target));
+        setSeekVal(sourceSeek.value);
         persistentAudio.currentTime = target;
         savePos(target);
       }
@@ -1080,16 +1439,16 @@
     uiClearSaved = () => { pendingRestore = 0; savePos(0); };
     uiDuration = () => {
       if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
-        dur.textContent = fmt(persistentAudio.duration);
+        setDurText(fmt(persistentAudio.duration));
         tryRestore();
       }
     };
     uiTime = () => {
       if (isSeeking) return;
       if (pendingRestore > 1 && persistentAudio.currentTime < 1) return;
-      cur.textContent = fmt(persistentAudio.currentTime);
+      setCurText(fmt(persistentAudio.currentTime));
       if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
-        seek.value = String((persistentAudio.currentTime / persistentAudio.duration) * 100);
+        setSeekVal(String((persistentAudio.currentTime / persistentAudio.duration) * 100));
       }
       const now = Date.now();
       if (now - lastSavedAt >= 1000) { lastSavedAt = now; savePos(persistentAudio.currentTime); }
@@ -1104,23 +1463,27 @@
       }
     }
     persistentAudio.playbackRate = currentSpeed;
-    speedSelect.value = String(currentSpeed);
+    speedSelects.forEach(s => { s.value = String(currentSpeed); });
     if (persistentAudio.readyState >= 1) uiDuration();
     sync();
     updateMediaSession(ch, track);
 
     if (autoPlay && persistentAudio.paused) persistentAudio.play().catch(() => {});
 
-    playBtn.addEventListener('click', () => {
-      if (persistentAudio.paused) persistentAudio.play().catch(() => {});
-      else persistentAudio.pause();
+    playBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (persistentAudio.paused) persistentAudio.play().catch(() => {});
+        else persistentAudio.pause();
+      });
     });
-    seek.addEventListener('pointerdown', () => { isSeeking = true; });
-    seek.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
-    seek.addEventListener('input', applySeek);
-    seek.addEventListener('change', () => { applySeek(); isSeeking = false; });
-    seek.addEventListener('pointerup', () => { isSeeking = false; });
-    seek.addEventListener('touchend', () => { isSeeking = false; });
+    seeks.forEach(s => {
+      s.addEventListener('pointerdown', () => { isSeeking = true; });
+      s.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
+      s.addEventListener('input', () => applySeek(s));
+      s.addEventListener('change', () => { applySeek(s); isSeeking = false; });
+      s.addEventListener('pointerup', () => { isSeeking = false; });
+      s.addEventListener('touchend', () => { isSeeking = false; });
+    });
     jumpBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         pendingRestore = 0;
@@ -1128,28 +1491,48 @@
         const maxDur = Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0 ? persistentAudio.duration : Infinity;
         const nextTime = Math.max(0, Math.min(maxDur, persistentAudio.currentTime + delta));
         persistentAudio.currentTime = nextTime;
-        cur.textContent = fmt(nextTime);
+        setCurText(fmt(nextTime));
         if (Number.isFinite(persistentAudio.duration) && persistentAudio.duration > 0) {
-          seek.value = String((nextTime / persistentAudio.duration) * 100);
+          setSeekVal(String((nextTime / persistentAudio.duration) * 100));
         }
         savePos(nextTime);
       });
     });
-    chPrevBtn?.addEventListener('click', () => {
-      if (activePartIdx > 0) loadTrack(activePartIdx - 1, !persistentAudio.paused);
-      else if (activeIdx > 0) renderChapter(activeIdx - 1, true, !persistentAudio.paused, 0);
+    chPrevBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (activePartIdx > 0) mountAudioPlayers(activePartIdx - 1, !persistentAudio.paused);
+        else if (activeIdx > 0) renderChapter(activeIdx - 1, true, !persistentAudio.paused, 0);
+      });
     });
-    chNextBtn?.addEventListener('click', () => {
-      if (activePartIdx < ch.audioTracks.length - 1) loadTrack(activePartIdx + 1, !persistentAudio.paused);
-      else if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !persistentAudio.paused, 0);
+    chNextBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (activePartIdx < ch.audioTracks.length - 1) mountAudioPlayers(activePartIdx + 1, !persistentAudio.paused);
+        else if (activeIdx < chapters.length - 1) renderChapter(activeIdx + 1, true, !persistentAudio.paused, 0);
+      });
     });
-    speedSelect.addEventListener('change', () => {
-      const nextSpeed = Number(speedSelect.value);
-      if (!speeds.includes(nextSpeed)) return;
-      currentSpeed = nextSpeed;
-      persistentAudio.playbackRate = nextSpeed;
-      try { localStorage.setItem(SPEED_KEY, String(nextSpeed)); } catch {}
+    speedSelects.forEach(sel => {
+      sel.addEventListener('change', () => {
+        const nextSpeed = Number(sel.value);
+        if (!speeds.includes(nextSpeed)) return;
+        currentSpeed = nextSpeed;
+        persistentAudio.playbackRate = nextSpeed;
+        speedSelects.forEach(other => { other.value = String(nextSpeed); });
+        try { localStorage.setItem(SPEED_KEY, String(nextSpeed)); } catch {}
+      });
     });
+
+    // Mostra la sticky bar inferiore SOLO quando il player superiore esce dallo schermo allo scroll
+    if ('IntersectionObserver' in window) {
+      dockObserver = new IntersectionObserver(
+        (entries) => {
+          const showDock = !entries[0].isIntersecting;
+          audioDockWrap.classList.toggle('is-visible', showDock);
+          surface.classList.toggle('is-dock-visible', showDock);
+        },
+        { threshold: 0.05 }
+      );
+      dockObserver.observe(topWrap);
+    }
   }
 
   function renderChapter(idx, scrollTop, autoPlay, partIdx) {
@@ -1159,6 +1542,7 @@
 
     kickerEl.textContent = ch.isExtra ? 'Appendice' : `Capitolo ${ch.number} di 16`;
     titleEl.textContent = ch.title;
+    clearHighlights();
 
     if (ch.html) {
       proseWrap.classList.remove('is-hidden');
@@ -1188,7 +1572,7 @@
       sessionStorage.setItem(CHAPTER_KEY, String(activeIdx));
     } catch {}
 
-    loadTrack(partIdx || 0, !!autoPlay);
+    mountAudioPlayers(partIdx || 0, !!autoPlay);
 
     if (scrollTop && articleEl) {
       articleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
